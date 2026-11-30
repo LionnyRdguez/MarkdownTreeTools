@@ -31,14 +31,21 @@ typeset -a ORPHAN_TMP_DIRS
 usage() {
   cat <<'EOF'
 Usage:
-  ./MarkitdownRecursive.zsh [folder]
+  ./MarkitdownRecursive.zsh [--tree] [folder]
+
+Options:
+  --tree     Process the source folder and all its visible subfolders recursively.
+  -h, --help Show this help message.
 
 Arguments:
   folder     Folder to be processed. If omitted, the current directory is used.
-  -h, --help Shows this help message.
+             Use -- before a folder path that begins with "-".
+
+By default, only files directly inside the source folder are processed.
+With --tree, files in all visible subfolders are processed and the directory
+structure is replicated in the output.
 
 The result is saved inside a folder named "Name Markdown".
-Each visible subfolder also receives the suffix " Markdown".
 Files keep their base name and receive the .md extension.
 
 Hidden files/directories and symlinks are not processed. Existing .md files are
@@ -108,23 +115,58 @@ trap 'exit 143' TERM
 # 4. Argument normalization and source validation
 # ------------------------------------------------------------------------------
 
-# Only a single optional folder is accepted.
-if (( $# > 1 )); then
-  usage
-  die "more than one argument was received."
-fi
+# Accept one optional source folder and the optional --tree flag.
+# Options may appear before or after the folder argument. A path beginning with
+# "-" can be supplied after "--" to distinguish it from an option.
+TREE_MODE=0
+SOURCE_ARG_SET=0
 
-if (( $# == 1 )); then
+while (( $# > 0 )); do
   case "$1" in
     -h|--help)
       usage
       exit 0
       ;;
+    --tree)
+      if (( TREE_MODE )); then
+        usage
+        die "the --tree option was specified more than once."
+      fi
+      TREE_MODE=1
+      ;;
+    --)
+      shift
+      if (( SOURCE_ARG_SET )); then
+        usage
+        die "more than one source folder was received."
+      fi
+      if (( $# > 1 )); then
+        usage
+        die "more than one source folder was received."
+      fi
+      if (( $# == 1 )); then
+        SOURCE_ARG="$1"
+        SOURCE_ARG_SET=1
+      fi
+      break
+      ;;
+    -*)
+      usage
+      die "unknown option: $1"
+      ;;
     *)
+      if (( SOURCE_ARG_SET )); then
+        usage
+        die "more than one source folder was received."
+      fi
       SOURCE_ARG="$1"
+      SOURCE_ARG_SET=1
       ;;
   esac
-else
+  shift
+done
+
+if (( ! SOURCE_ARG_SET )); then
   SOURCE_ARG="."
 fi
 
@@ -287,6 +329,8 @@ SORTED_MANIFEST="$(command mktemp "${TMPDIR:-/tmp}/markitdown-recursive-sorted.X
 # ------------------------------------------------------------------------------
 
 # -mindepth 1 prevents including the source folder itself.
+# In the default mode, -maxdepth 1 limits processing to direct children of the
+# source folder. --tree omits that limit and traverses the complete visible tree.
 # -name '.*' -prune excludes hidden files and directories. Pruning a hidden
 # folder also excludes everything inside it.
 # -samefile excludes the output Markdown folder and all of its contents, even if
@@ -296,7 +340,12 @@ SORTED_MANIFEST="$(command mktemp "${TMPDIR:-/tmp}/markitdown-recursive-sorted.X
 # -print0 allows storing paths with newlines or other unusual characters.
 # We only inventory directories, regular files, symlinks, and special files;
 # devices and FIFOs are never passed to MarkItDown.
-command find "$SOURCE_DIR" -mindepth 1 \
+typeset -a FIND_DEPTH_ARGS
+if (( ! TREE_MODE )); then
+  FIND_DEPTH_ARGS=(-maxdepth 1)
+fi
+
+command find "$SOURCE_DIR" -mindepth 1 "${FIND_DEPTH_ARGS[@]}" \
   \( -name '.*' -o -samefile "$OUTPUT_ROOT" \
      -o -samefile "$MANIFEST" -o -samefile "$SORTED_MANIFEST" \) -prune -o \
   \( -type d -o -type f -o -type l -o -type p -o -type s -o -type b -o -type c \) \
@@ -325,16 +374,20 @@ LC_ALL=C command sort -z "$MANIFEST" -o "$SORTED_MANIFEST" || \
 
 DIRECTORY_ERRORS=0
 
-while IFS= read -r -d '' entry; do
-  # Only real directories are replicated. Symlinked directories also appear in the
-  # manifest, but they should neither be traversed nor replicated.
-  if [[ -d "$entry" && ! -L "$entry" ]]; then
-    if ! ensure_destination_dir "$entry"; then
-      print -u2 -r -- "Error: could not create or validate the destination folder for: ${(q)entry}"
-      (( DIRECTORY_ERRORS += 1 ))
+# The default mode processes only files in the source root, so it does not need
+# to create destination folders for source subdirectories.
+if (( TREE_MODE )); then
+  while IFS= read -r -d '' entry; do
+    # Only real directories are replicated. Symlinked directories also appear in the
+    # manifest, but they should neither be traversed nor replicated.
+    if [[ -d "$entry" && ! -L "$entry" ]]; then
+      if ! ensure_destination_dir "$entry"; then
+        print -u2 -r -- "Error: could not create or validate the destination folder for: ${(q)entry}"
+        (( DIRECTORY_ERRORS += 1 ))
+      fi
     fi
-  fi
-done < "$SORTED_MANIFEST"
+  done < "$SORTED_MANIFEST"
+fi
 
 # ------------------------------------------------------------------------------
 # 11. Counters and destination registry for this run
@@ -530,6 +583,11 @@ done < "$SORTED_MANIFEST"
 print ""
 print "================ Resumen de MarkItDown ================"
 print -r -- "Source:                        ${(q)SOURCE_DIR}"
+if (( TREE_MODE )); then
+  print -r -- "Mode:                          Tree (--tree)"
+else
+  print -r -- "Mode:                          Current folder only"
+fi
 print -r -- "Destination:                   ${(q)OUTPUT_ROOT}"
 print -r -- "Regular files found:           $TOTAL_FILES"
 print -r -- "Successfully converted:        $CONVERTED"
