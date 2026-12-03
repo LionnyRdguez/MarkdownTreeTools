@@ -1,0 +1,2 @@
+# Lowercase Markdown
+VALID_LOWER_MARKDOWN_MARKER
