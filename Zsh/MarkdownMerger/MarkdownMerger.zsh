@@ -443,7 +443,7 @@ while (( QUEUE_INDEX <= ${#PENDING_DIRS[@]} )); do
     # Enumerates only direct children. Hidden directories and previous merged
     # output directories are pruned before their contents can be inspected.
     if LC_ALL=C command find "$CURRENT_DIR" -mindepth 1 -maxdepth 1 \
-      \( -name '.*' -o \( -type d -iname '* Markdown Merged' \) \) -prune -o \
+      \( -name '.*' -o \( -type d -iname '*markdown Merged' \) \) -prune -o \
       \( -type d -o \( -type f \( -iname '*.md' -o -iname '*.markdown' \) \) \) \
       -print0 >| "$SCAN_TMP" 2> "$ERROR_TMP"; then
       FIND_STATUS=0

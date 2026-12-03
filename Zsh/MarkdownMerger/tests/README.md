@@ -124,8 +124,8 @@ See `results/README.md` for additional information.
 
 The latest recorded execution completed with:
 
-- 29 test files passed.
-- 407 assertions passed.
+- 30 test files passed.
+- 420 assertions passed.
 - 0 test failures.
 - 0 assertion failures.
 

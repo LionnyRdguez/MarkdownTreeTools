@@ -1,9 +1,9 @@
 # Markdown Merger - Test Results
 
-- **Started:** 2026-12-03 05:17:48 UTC
-- **Finished:** 2026-12-03 05:17:51 UTC
+- **Started:** 2026-12-03 05:45:59 UTC
+- **Finished:** 2026-12-03 05:46:02 UTC
 - **Duration:** 3s
-- **Test files discovered:** 29
+- **Test files discovered:** 30
 
 ## Test execution
 
@@ -27,6 +27,7 @@
 | integration/test-no-usable-files.test.zsh | PASS | 9/9 | 0 |
 | integration/test-output-creation-errors.test.zsh | PASS | 7/7 | 0 |
 | integration/test-output-directory-race.test.zsh | PASS | 9/9 | 0 |
+| integration/test-output-pruning-nonspace-names.test.zsh | PASS | 13/13 | 0 |
 | integration/test-output-safety.test.zsh | PASS | 24/24 | 0 |
 | integration/test-output-temp-creation-errors.test.zsh | PASS | 7/7 | 0 |
 | integration/test-publication-race.test.zsh | PASS | 9/9 | 0 |
@@ -43,11 +44,11 @@
 
 | Metric | Result |
 |---|---:|
-| Test files | 29 |
-| Tests passed | 29 |
+| Test files | 30 |
+| Tests passed | 30 |
 | Tests failed | 0 |
-| Assertions | 407 |
-| Assertions passed | 407 |
+| Assertions | 420 |
+| Assertions passed | 420 |
 | Assertions failed | 0 |
 
 Full execution output: `latest-run.log`
