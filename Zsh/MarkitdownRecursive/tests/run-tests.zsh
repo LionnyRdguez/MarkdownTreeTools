@@ -1,5 +1,4 @@
 #!/usr/bin/env zsh
-#!/usr/bin/env zsh
 
 # Main test runner for MarkitdownRecursive.
 # Discovers and executes unit and integration tests.
@@ -10,7 +9,7 @@ setopt null_glob
 
 SCRIPT_DIR="${0:A:h}"
 TEST_DIR="$SCRIPT_DIR"
-PROJECT_ROOT="${TEST_DIR:h:h}"
+PROJECT_ROOT="${TEST_DIR:h}"
 
 typeset -a test_files
 

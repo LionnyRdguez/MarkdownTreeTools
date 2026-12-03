@@ -10,7 +10,7 @@ The test suite validates the Zsh implementation through unit tests, integration 
 From the repository root, execute:
 
 ```zsh
-./Zsh/tests/run-tests.zsh
+./Zsh/MarkitdownRecursive/tests/run-tests.zsh
 ```
 
 The runner automatically discovers and executes:
@@ -51,6 +51,7 @@ tests/
 │   ├── test-hidden-and-special-files.test.zsh
 │   ├── test-output-safety.test.zsh
 │   ├── test-path-edge-cases.test.zsh
+│   ├── test-processing-modes.test.zsh
 │   ├── test-symbolic-links.test.zsh
 │   └── test-temporary-cleanup.test.zsh
 │
@@ -84,15 +85,16 @@ tests/
 
 | Test file | Purpose |
 |---|---|
-| `test-cli.test.zsh` | Help options, argument validation and invalid source paths. |
+| `test-cli.test.zsh` | Help options, argument validation, unknown and repeated options, and paths beginning with a dash. |
 | `test-collisions.test.zsh` | Filename collisions and protection against overwriting existing files. |
-| `test-directory-structure.test.zsh` | Output directory creation, nesting and empty directory preservation. |
-| `test-end-to-end.test.zsh` | Executes MarkitdownRecursive with real fixtures and real MarkItDown. |
+| `test-directory-structure.test.zsh` | Output directory creation, nested structure and empty directory preservation with `--tree`. |
+| `test-end-to-end.test.zsh` | Executes recursive processing with real fixtures and real MarkItDown. |
 | `test-error-handling.test.zsh` | Conversion failures, missing output and missing dependencies. |
 | `test-file-processing.test.zsh` | File conversion, Markdown copying and filename normalization. |
 | `test-hidden-and-special-files.test.zsh` | Hidden files, hidden directories and special files. |
 | `test-output-safety.test.zsh` | Protection against symbolic links in output paths. |
-| `test-path-edge-cases.test.zsh` | Spaces, tabs, newlines, special characters and default source directory. |
+| `test-path-edge-cases.test.zsh` | Spaces, tabs, newlines, special characters and default source directory handling. |
+| `test-processing-modes.test.zsh` | Default processing, recursive processing and option placement. |
 | `test-symbolic-links.test.zsh` | File links, directory links and broken symbolic links. |
 | `test-temporary-cleanup.test.zsh` | Temporary file cleanup after success, failure and SIGTERM. |
 
@@ -136,9 +138,9 @@ The current test suite contains:
 | Category | Assertions |
 |---|---:|
 | Unit tests | 24 |
-| Integration tests | 150 |
-| **Total** | **174** |
+| Integration tests | 175 |
+| **Total** | **199** |
 
-All 12 test files currently pass.
+All 13 test files currently pass.
 
 The assertion count may change as new test cases are introduced or existing tests are improved.

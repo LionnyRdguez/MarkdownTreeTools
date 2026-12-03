@@ -12,11 +12,11 @@ emulate -LR zsh
 # --------------------------------------------------
 
 TEST_DIR="${0:A:h:h}"
-PROJECT_ROOT="${TEST_DIR:h:h}"
+PROJECT_ROOT="${TEST_DIR:h}"
 
 source "$TEST_DIR/test-helpers.zsh"
 
-SCRIPT_PATH="$PROJECT_ROOT/Zsh/MarkitdownRecursive.zsh"
+SCRIPT_PATH="$PROJECT_ROOT/MarkitdownRecursive.zsh"
 FIXTURES_DIR="$TEST_DIR/fixtures/real-markitdown"
 RESULTS_DIR="$TEST_DIR/results/real-markitdown"
 
@@ -84,7 +84,7 @@ fi
 
 output="$(
     TMPDIR="$SYSTEM_TMP_DIR" \
-        zsh -f "$SCRIPT_PATH" "$SOURCE_DIR" 2>&1
+        zsh -f "$SCRIPT_PATH" "$SOURCE_DIR" --tree 2>&1
 )"
 actual_exit_code=$?
 

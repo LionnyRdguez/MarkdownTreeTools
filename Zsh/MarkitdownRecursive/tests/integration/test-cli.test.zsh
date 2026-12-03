@@ -9,10 +9,10 @@ emulate -LR zsh
 # --------------------------------------------------
 
 TEST_DIR="${0:A:h:h}"
-PROJECT_ROOT="${TEST_DIR:h:h}"
+PROJECT_ROOT="${TEST_DIR:h}"
 
 HELPERS_PATH="$TEST_DIR/test-helpers.zsh"
-SCRIPT_PATH="$PROJECT_ROOT/Zsh/MarkitdownRecursive.zsh"
+SCRIPT_PATH="$PROJECT_ROOT/MarkitdownRecursive.zsh"
 
 source "$HELPERS_PATH"
 
@@ -117,6 +117,63 @@ run_cli_case \
     2 \
     "" \
     "$TEMP_DIR/source-file"
+
+
+# --------------------------------------------------
+# Unknown and repeated options
+# --------------------------------------------------
+
+run_cli_case \
+    "Unknown options are rejected" \
+    2 \
+    "" \
+    --unknown-option
+
+run_cli_case \
+    "Repeated --tree options are rejected" \
+    2 \
+    "" \
+    --tree --tree
+
+
+# --------------------------------------------------
+# Source directory paths beginning with a dash
+# --------------------------------------------------
+
+DASH_SOURCE_DIR="$TEMP_DIR/-source"
+
+mkdir -p "$DASH_SOURCE_DIR" || {
+    print -u2 -- "Error: Could not create dash-prefixed source directory."
+    exit 2
+}
+
+printf 'CLI path test\n' > "$DASH_SOURCE_DIR/note.md"
+
+(
+    cd "$TEMP_DIR" || exit 99
+    zsh -f "$SCRIPT_PATH" -- "-source" > "$TEMP_DIR/dash-path.log" 2>&1
+)
+actual_exit_code=$?
+
+assert_equal \
+    0 \
+    "$actual_exit_code" \
+    "The -- separator accepts a source directory beginning with a dash"
+
+assert_file_exists \
+    "$DASH_SOURCE_DIR/-source Markdown/note.md" \
+    "The dash-prefixed source directory is processed correctly"
+
+dash_path_output="$(cat "$TEMP_DIR/dash-path.log")"
+
+assert_contains \
+    "Process finished successfully." \
+    "$dash_path_output" \
+    "The dash-prefixed source directory finishes successfully"
+
+assert_exit_code 0 cmp -s \
+    "$DASH_SOURCE_DIR/note.md" \
+    "$DASH_SOURCE_DIR/-source Markdown/note.md"
 
 
 # --------------------------------------------------

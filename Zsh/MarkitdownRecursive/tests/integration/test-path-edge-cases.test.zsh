@@ -11,11 +11,11 @@ emulate -LR zsh
 # --------------------------------------------------
 
 TEST_DIR="${0:A:h:h}"
-PROJECT_ROOT="${TEST_DIR:h:h}"
+PROJECT_ROOT="${TEST_DIR:h}"
 
 source "$TEST_DIR/test-helpers.zsh"
 
-SCRIPT_PATH="$PROJECT_ROOT/Zsh/MarkitdownRecursive.zsh"
+SCRIPT_PATH="$PROJECT_ROOT/MarkitdownRecursive.zsh"
 
 TEMP_DIR="$(mktemp -d)" || {
     print -u2 -- "Error: Could not create temporary test directory."
@@ -107,7 +107,7 @@ printf 'Special filename content\n' \
 # Execute the script with an explicit source directory
 # --------------------------------------------------
 
-output="$(zsh -f "$SCRIPT_PATH" "$SOURCE_DIR" 2>&1)"
+output="$(zsh -f "$SCRIPT_PATH" "$SOURCE_DIR" --tree 2>&1)"
 actual_exit_code=$?
 
 assert_equal \

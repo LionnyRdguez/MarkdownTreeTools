@@ -6,10 +6,10 @@
 emulate -LR zsh
 
 TEST_DIR="${0:A:h:h}"
-PROJECT_ROOT="${TEST_DIR:h:h}"
+PROJECT_ROOT="${TEST_DIR:h}"
 
 HELPERS_PATH="$TEST_DIR/test-helpers.zsh"
-SCRIPT_PATH="$PROJECT_ROOT/Zsh/MarkitdownRecursive.zsh"
+SCRIPT_PATH="$PROJECT_ROOT/MarkitdownRecursive.zsh"
 
 source "$HELPERS_PATH"
 
