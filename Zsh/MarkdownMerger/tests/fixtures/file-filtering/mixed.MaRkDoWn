@@ -1,0 +1,2 @@
+# Mixed case Markdown
+VALID_MIXED_MARKDOWN_MARKER

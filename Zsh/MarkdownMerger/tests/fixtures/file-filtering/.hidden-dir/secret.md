@@ -1,0 +1,2 @@
+Hidden directory document
+HIDDEN_DIR_MARKER

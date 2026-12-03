@@ -1,0 +1,2 @@
+Invalid text file
+INVALID_TXT_MARKER
