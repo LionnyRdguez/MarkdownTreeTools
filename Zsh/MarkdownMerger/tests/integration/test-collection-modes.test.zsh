@@ -38,7 +38,7 @@ create_fixture "$DEFAULT_SOURCE"
 
 DEFAULT_LOG="$WORK_DIR/default.log"
 DEFAULT_OUTPUT_DIR="$DEFAULT_SOURCE/collection-default Markdown Merged"
-DEFAULT_DOCUMENT="$DEFAULT_OUTPUT_DIR/collection-defaultMarkdownContext.md"
+DEFAULT_DOCUMENT="$DEFAULT_OUTPUT_DIR/collection-default Context.md"
 
 if zsh -f "$SCRIPT_PATH" "$DEFAULT_SOURCE" > "$DEFAULT_LOG" 2>&1; then
     DEFAULT_EXIT_CODE=0
@@ -78,7 +78,7 @@ create_fixture "$TREE_SOURCE"
 
 TREE_LOG="$WORK_DIR/tree.log"
 TREE_OUTPUT_DIR="$TREE_SOURCE/collection-tree Markdown Merged"
-TREE_DOCUMENT="$TREE_OUTPUT_DIR/collection-treeMarkdownContextTree.md"
+TREE_DOCUMENT="$TREE_OUTPUT_DIR/collection-tree Context_Tree.md"
 
 if zsh -f "$SCRIPT_PATH" --tree "$TREE_SOURCE" > "$TREE_LOG" 2>&1; then
     TREE_EXIT_CODE=0

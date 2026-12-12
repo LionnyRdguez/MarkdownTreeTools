@@ -17,7 +17,7 @@ trap 'rm -rf "$WORK_DIR"' EXIT
 
 SOURCE_DIR="$WORK_DIR/special-filenames"
 OUTPUT_DIR="$SOURCE_DIR/special-filenames Markdown Merged"
-DOCUMENT="$OUTPUT_DIR/special-filenamesMarkdownContextTree.md"
+DOCUMENT="$OUTPUT_DIR/special-filenames Context_Tree.md"
 
 NEWLINE_NAME=$'line\nbreak.md'
 TAB_NAME=$'tab\tname.md'

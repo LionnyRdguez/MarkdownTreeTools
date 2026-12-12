@@ -19,7 +19,7 @@ SOURCE_DIR="$WORK_DIR/empty-markdown-files"
 NESTED_DIR="$SOURCE_DIR/nested"
 
 OUTPUT_DIR="$SOURCE_DIR/empty-markdown-files Markdown Merged"
-DOCUMENT="$OUTPUT_DIR/empty-markdown-filesMarkdownContextTree.md"
+DOCUMENT="$OUTPUT_DIR/empty-markdown-files Context_Tree.md"
 
 mkdir -p "$NESTED_DIR"
 

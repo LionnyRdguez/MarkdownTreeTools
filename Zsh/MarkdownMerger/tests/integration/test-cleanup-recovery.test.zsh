@@ -60,7 +60,7 @@ chmod +x "$MOCK_BIN/rm"
 
 SOURCE_DIR="$WORK_DIR/cleanup-recovery"
 OUTPUT_DIR="$SOURCE_DIR/cleanup-recovery Markdown Merged"
-DOCUMENT="$OUTPUT_DIR/cleanup-recoveryMarkdownContextTree.md"
+DOCUMENT="$OUTPUT_DIR/cleanup-recovery Context_Tree.md"
 
 SOURCE_FILE="$SOURCE_DIR/input.md"
 

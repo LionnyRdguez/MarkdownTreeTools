@@ -45,7 +45,7 @@ chmod +x "$MOCK_BIN/mv"
 
 SOURCE_DIR="$WORK_DIR/publication-race"
 OUTPUT_DIR="$SOURCE_DIR/publication-race Markdown Merged"
-DOCUMENT="$OUTPUT_DIR/publication-raceMarkdownContextTree.md"
+DOCUMENT="$OUTPUT_DIR/publication-race Context_Tree.md"
 
 RACE_MARKER="$WORK_DIR/publication-race-triggered"
 LOG="$WORK_DIR/publication-race.log"

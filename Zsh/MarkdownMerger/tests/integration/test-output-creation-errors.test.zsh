@@ -43,7 +43,7 @@ chmod +x "$MOCK_BIN/mkdir"
 SOURCE_DIR="$WORK_DIR/mkdir-failure"
 SOURCE_FILE="$SOURCE_DIR/input.md"
 OUTPUT_DIR="$SOURCE_DIR/mkdir-failure Markdown Merged"
-DOCUMENT="$OUTPUT_DIR/mkdir-failureMarkdownContextTree.md"
+DOCUMENT="$OUTPUT_DIR/mkdir-failure Context_Tree.md"
 
 MKDIR_MARKER="$WORK_DIR/mkdir-failure-called"
 LOG="$WORK_DIR/mkdir-error.log"

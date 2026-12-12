@@ -17,7 +17,7 @@ trap 'rm -rf "$WORK_DIR"' EXIT
 
 SOURCE_DIR="$WORK_DIR/file-numbering"
 OUTPUT_DIR="$SOURCE_DIR/file-numbering Markdown Merged"
-DOCUMENT="$OUTPUT_DIR/file-numberingMarkdownContextTree.md"
+DOCUMENT="$OUTPUT_DIR/file-numbering Context_Tree.md"
 
 mkdir -p "$SOURCE_DIR"
 

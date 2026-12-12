@@ -23,11 +23,11 @@ MARKDOWN_SOURCE="$PARENT_SOURCE/Markdown"
 PROJECT_OUTPUT="$PROJECT_SOURCE/ProjectMarkdown Merged"
 MARKDOWN_OUTPUT="$MARKDOWN_SOURCE/Markdown Merged"
 
-PROJECT_DOCUMENT="$PROJECT_OUTPUT/ProjectMarkdownContextTree.md"
-MARKDOWN_DOCUMENT="$MARKDOWN_OUTPUT/MarkdownContextTree.md"
+PROJECT_DOCUMENT="$PROJECT_OUTPUT/ProjectMarkdown Context_Tree.md"
+MARKDOWN_DOCUMENT="$MARKDOWN_OUTPUT/Markdown Context_Tree.md"
 
 PARENT_OUTPUT="$PARENT_SOURCE/parent-source Markdown Merged"
-PARENT_DOCUMENT="$PARENT_OUTPUT/parent-sourceMarkdownContextTree.md"
+PARENT_DOCUMENT="$PARENT_OUTPUT/parent-source Context_Tree.md"
 
 mkdir -p "$PROJECT_SOURCE" "$MARKDOWN_SOURCE" || exit 1
 

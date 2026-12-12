@@ -17,7 +17,7 @@ trap 'rm -rf "$WORK_DIR"' EXIT
 
 COMPLETE_SOURCE="$WORK_DIR/metadata-complete"
 COMPLETE_OUTPUT="$COMPLETE_SOURCE/metadata-complete Markdown Merged"
-COMPLETE_DOCUMENT="$COMPLETE_OUTPUT/metadata-completeMarkdownContext.md"
+COMPLETE_DOCUMENT="$COMPLETE_OUTPUT/metadata-complete Context.md"
 
 mkdir -p "$COMPLETE_SOURCE/nested"
 
@@ -83,7 +83,7 @@ PARTIAL_SOURCE="$WORK_DIR/metadata-partial"
 PARTIAL_BLOCKED_DIR="$PARTIAL_SOURCE/blocked-dir"
 
 PARTIAL_OUTPUT="$PARTIAL_SOURCE/metadata-partial Markdown Merged"
-PARTIAL_DOCUMENT="$PARTIAL_OUTPUT/metadata-partialMarkdownContextTree.md"
+PARTIAL_DOCUMENT="$PARTIAL_OUTPUT/metadata-partial Context_Tree.md"
 
 mkdir -p "$PARTIAL_BLOCKED_DIR"
 

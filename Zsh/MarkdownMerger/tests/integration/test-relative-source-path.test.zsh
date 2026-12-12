@@ -19,7 +19,7 @@ SOURCE_DIR="$WORK_DIR/relative source"
 RUNNER_DIR="$WORK_DIR/runner"
 
 OUTPUT_DIR="$SOURCE_DIR/relative source Markdown Merged"
-DOCUMENT="$OUTPUT_DIR/relativesourceMarkdownContextTree.md"
+DOCUMENT="$OUTPUT_DIR/relative source Context_Tree.md"
 
 mkdir -p "$SOURCE_DIR/nested" "$RUNNER_DIR"
 
