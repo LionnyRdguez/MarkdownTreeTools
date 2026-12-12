@@ -386,7 +386,7 @@ Documents/
 ├── Projects/
 │   └── plan.md
 └── Documents Markdown Merged/
-    └── DocumentsMarkdownContext.md
+    └── Documents Context.md
 ```
 
 Without `--tree`, `notes.md` and `meeting.markdown` are included. `Projects/plan.md` is not included because it is inside a subdirectory.
@@ -402,7 +402,7 @@ Documents/
 ├── Projects/
 │   └── plan.md
 └── Documents Markdown Merged/
-    └── DocumentsMarkdownContextTree.md
+    └── Documents Context_Tree.md
 ```
 
 The nested file `Projects/plan.md` is included in the combined document. The output remains a single Markdown file; the original directory tree is not recreated.
@@ -423,17 +423,22 @@ If the source directory name already ends in `Markdown`, the output directory is
 SOURCE_NAME Merged
 ```
 
-The original spelling of the source directory name is preserved. Literal spaces are removed from the document stem. The document filename ends in `MarkdownContext.md` in the default mode or `MarkdownContextTree.md` in recursive mode.
+The document filename is built from the original source directory name. Its spelling is preserved exactly, including spaces and any occurrence of the word `Markdown`.
 
-| Source directory | Output directory | Default document |
-|---|---|---|
-| `Research Notes` | `Research Notes Markdown Merged` | `ResearchNotesMarkdownContext.md` |
-| `Research Markdown` | `Research Markdown Merged` | `ResearchMarkdownContext.md` |
-| `ProjectMarkdown` | `ProjectMarkdown Merged` | `ProjectMarkdownContext.md` |
-| `Markdown` | `Markdown Merged` | `MarkdownContext.md` |
-| `Research markdown` | `Research markdown Merged` | `ResearchMarkdownContext.md` |
+The document name does not remove spaces or add the word `Markdown` automatically. Only the suffix for the selected mode is appended:
 
-Add `Tree` before `.md` to obtain the corresponding recursive document name.
+- **Default mode:** ` Context.md`.
+- **Recursive mode (`--tree`):** ` Context_Tree.md`.
+
+| Source directory | Output directory | Default document | Recursive document |
+|---|---|---|---|
+| `Research Notes` | `Research Notes Markdown Merged` | `Research Notes Context.md` | `Research Notes Context_Tree.md` |
+| `Research Markdown` | `Research Markdown Merged` | `Research Markdown Context.md` | `Research Markdown Context_Tree.md` |
+| `ProjectMarkdown` | `ProjectMarkdown Merged` | `ProjectMarkdown Context.md` | `ProjectMarkdown Context_Tree.md` |
+| `Markdown` | `Markdown Merged` | `Markdown Context.md` | `Markdown Context_Tree.md` |
+| `Research markdown` | `Research markdown Merged` | `Research markdown Context.md` | `Research markdown Context_Tree.md` |
+
+Recursive mode uses the ` Context_Tree.md` suffix, with an underscore between `Context` and `Tree`.
 
 ### File collection rules
 

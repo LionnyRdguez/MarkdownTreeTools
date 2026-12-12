@@ -386,7 +386,7 @@ Documents/
 ├── Projects/
 │   └── plan.md
 └── Documents Markdown Merged/
-    └── DocumentsMarkdownContext.md
+    └── Documents Context.md
 ```
 
 Sin `--tree`, se incluyen `notes.md` y `meeting.markdown`. `Projects/plan.md` no se incluye porque está dentro de un subdirectorio.
@@ -402,7 +402,7 @@ Documents/
 ├── Projects/
 │   └── plan.md
 └── Documents Markdown Merged/
-    └── DocumentsMarkdownContextTree.md
+    └── Documents Context_Tree.md
 ```
 
 El archivo anidado `Projects/plan.md` se incluye en el documento combinado. El resultado sigue siendo un solo archivo Markdown; no se vuelve a crear el árbol de directorios original.
@@ -423,17 +423,22 @@ Si el nombre del directorio de origen ya termina en `Markdown`, el directorio de
 SOURCE_NAME Merged
 ```
 
-Se conserva la escritura original del nombre del directorio de origen. Los espacios literales se eliminan del nombre base del documento. El nombre del documento termina en `MarkdownContext.md` en el modo predeterminado o en `MarkdownContextTree.md` en el modo recursivo.
+El nombre del documento se construye a partir del nombre original del directorio de origen. Se conserva íntegramente su escritura, incluidos los espacios y cualquier aparición de la palabra `Markdown`.
 
-| Directorio de origen | Directorio de salida | Documento predeterminado |
-|---|---|---|
-| `Research Notes` | `Research Notes Markdown Merged` | `ResearchNotesMarkdownContext.md` |
-| `Research Markdown` | `Research Markdown Merged` | `ResearchMarkdownContext.md` |
-| `ProjectMarkdown` | `ProjectMarkdown Merged` | `ProjectMarkdownContext.md` |
-| `Markdown` | `Markdown Merged` | `MarkdownContext.md` |
-| `Research markdown` | `Research markdown Merged` | `ResearchMarkdownContext.md` |
+El nombre del documento no elimina espacios ni agrega automáticamente la palabra `Markdown`. Únicamente se añade el sufijo correspondiente al modo de ejecución:
 
-En modo recursivo, añade `Tree` antes de `.md` al nombre del documento correspondiente.
+- **Modo predeterminado:** ` Context.md`.
+- **Modo recursivo (`--tree`):** ` Context_Tree.md`.
+
+| Directorio de origen | Directorio de salida | Documento predeterminado | Documento recursivo |
+|---|---|---|---|
+| `Research Notes` | `Research Notes Markdown Merged` | `Research Notes Context.md` | `Research Notes Context_Tree.md` |
+| `Research Markdown` | `Research Markdown Merged` | `Research Markdown Context.md` | `Research Markdown Context_Tree.md` |
+| `ProjectMarkdown` | `ProjectMarkdown Merged` | `ProjectMarkdown Context.md` | `ProjectMarkdown Context_Tree.md` |
+| `Markdown` | `Markdown Merged` | `Markdown Context.md` | `Markdown Context_Tree.md` |
+| `Research markdown` | `Research markdown Merged` | `Research markdown Context.md` | `Research markdown Context_Tree.md` |
+
+El modo recursivo utiliza el sufijo ` Context_Tree.md`, con un guion bajo entre `Context` y `Tree`.
 
 ### Reglas de recopilación de archivos
 
