@@ -1,3 +1,6 @@
 
 # PowerShell test execution reports
 /Powershell/MarkitdownRecursive/tests/results/
+
+# MarkdownMerger PowerShell test execution reports
+/Powershell/MarkdownMerger/tests/results/
