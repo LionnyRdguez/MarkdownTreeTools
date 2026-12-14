@@ -12,7 +12,7 @@
 
 This section introduces each tool currently available in the suite.
 
-### ![MarkitdownRecursive](assets/Icon_MarkitdownRecursive.png)
+<h3><img src="assets/Icon_MarkitdownRecursive.png" alt="" width="24" height="24" align="middle" /> MarkitdownRecursive</h3>
 
 **MarkitdownRecursive** converts supported documents within a directory into individual Markdown files. It can process subdirectories recursively and preserves the original folder structure in the generated output. This makes it useful for converting a collection of documents to Markdown while keeping the files organized.
 
@@ -22,7 +22,7 @@ Use it when your source material includes documents such as PDF files, Word docu
 
 ##### I want to use it on Windows with PowerShell
 
-**User manuals:** [English](PowerShell/MarkitdownRecursive/User_Manual.md) · [Español](PowerShell/MarkitdownRecursive/Manual_de_usuario.md)  
+**User manuals:** [English](Powershell/MarkitdownRecursive/User_Manual.md) · [Español](Powershell/MarkitdownRecursive/Manual_de_usuario.md)  
 **Download:** [MarkitdownRecursive.ps1](https://github.com/LionnyRdguez/MarkdownTreeTools/releases/latest/download/MarkitdownRecursive.ps1)
 
 ##### I want to use it on Linux or macOS with Zsh
@@ -32,7 +32,7 @@ Use it when your source material includes documents such as PDF files, Word docu
 
 ---
 
-### ![MarkdownMerger](assets/Icon_MarkdownMerger.png)
+<h3><img src="assets/Icon_MarkdownMerger.png" alt="" width="24" height="24" align="middle" /> MarkdownMerger</h3>
 
 **MarkdownMerger** collects existing `.md` and `.markdown` files from a directory and combines their contents into a single Markdown document. It supports both non-recursive collection from a single folder and recursive collection, which automatically traverses all subdirectories and gathers the documents found in them. It also adds file delimiters and source metadata so that the combined document retains information about where each section came from.
 
@@ -42,7 +42,7 @@ Use it when you already have Markdown notes, converted documents, documentation,
 
 ##### I want to use it on Windows with PowerShell
 
-**User manuals:** [English](PowerShell/MarkdownMerger/User_Manual.md) · [Español](PowerShell/MarkdownMerger/Manual_de_usuario.md)  
+**User manuals:** [English](Powershell/MarkdownMerger/User_Manual.md) · [Español](Powershell/MarkdownMerger/Manual_de_usuario.md)  
 **Download:** [MarkdownMerger.ps1](https://github.com/LionnyRdguez/MarkdownTreeTools/releases/latest/download/MarkdownMerger.ps1)
 
 ##### I want to use it on Linux or macOS with Zsh
