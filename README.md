@@ -20,12 +20,12 @@ Use it when your source material includes documents such as PDF files, Word docu
 
 ##### I want to use it on Windows with PowerShell
 
-**User manuals:** [English](Powershell/MarkitdownRecursive/User_Manual.md) · [Español](Powershell/MarkitdownRecursive/Manual_de_usuario.md)  
+**User manuals:** [English](Powershell/MarkitdownRecursive/User_Manual_MarkitdownRecursive_PowerShell.md) · [Español](Powershell/MarkitdownRecursive/Manual_de_Usuario_MarkitdownRecursive_PowerShell.md)  
 **Download:** [MarkitdownRecursive.ps1](https://github.com/LionnyRdguez/MarkdownTreeTools/releases/latest/download/MarkitdownRecursive.ps1)
 
 ##### I want to use it on Linux or macOS with Zsh
 
-**User manuals:** [English](Zsh/MarkitdownRecursive/User_Manual.md) · [Español](Zsh/MarkitdownRecursive/Manual_de_usuario.md)  
+**User manuals:** [English](Zsh/MarkitdownRecursive/User_Manual_MarkitdownRecursive_Zsh.md) · [Español](Zsh/MarkitdownRecursive/Manual_de_Usuario_MarkitdownRecursive_Zsh.md)  
 **Download:** [MarkitdownRecursive.zsh](https://github.com/LionnyRdguez/MarkdownTreeTools/releases/latest/download/MarkitdownRecursive.zsh)
 
 ---
@@ -40,12 +40,12 @@ Use it when you already have Markdown notes, converted documents, documentation,
 
 ##### I want to use it on Windows with PowerShell
 
-**User manuals:** [English](Powershell/MarkdownMerger/User_Manual.md) · [Español](Powershell/MarkdownMerger/Manual_de_usuario.md)  
+**User manuals:** [English](Powershell/MarkdownMerger/User_Manual_MarkdownMerger_PowerShell.md) · [Español](Powershell/MarkdownMerger/Manual_de_Usuario_MarkdownMerger_PowerShell.md)  
 **Download:** [MarkdownMerger.ps1](https://github.com/LionnyRdguez/MarkdownTreeTools/releases/latest/download/MarkdownMerger.ps1)
 
 ##### I want to use it on Linux or macOS with Zsh
 
-**User manuals:** [English](Zsh/MarkdownMerger/User_Manual.md) · [Español](Zsh/MarkdownMerger/Manual_de_usuario.md)  
+**User manuals:** [English](Zsh/MarkdownMerger/User_Manual_MarkdownMerger_Zsh.md) · [Español](Zsh/MarkdownMerger/Manual_de_Usuario_MarkdownMerger_Zsh.md)  
 **Download:** [MarkdownMerger.zsh](https://github.com/LionnyRdguez/MarkdownTreeTools/releases/latest/download/MarkdownMerger.zsh)
 
 ## Why use Markdown as context for AI?
