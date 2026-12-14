@@ -1,48 +1,46 @@
-# MarkitdownRecursive — Zsh User Manual
+# MarkitdownRecursive — User Guide for Zsh
 
 [![Shell: Zsh](https://img.shields.io/badge/Shell-Zsh-4EAA25?style=flat-square)](https://www.zsh.org/)
 [![Python: 3.10–3.14](https://img.shields.io/badge/Python-3.10--3.14-3776AB?style=flat-square)](https://www.python.org/)
-[![Download](https://img.shields.io/badge/Download-Single%20file-blue?style=flat-square)](https://github.com/LionnyRdguez/MarkdownTreeTools/releases/latest/download/MarkitdownRecursive.zsh)
+[![Download](https://img.shields.io/badge/Download-Standalone%20File-blue?style=flat-square)](https://github.com/LionnyRdguez/MarkdownTreeTools/releases/latest/download/MarkitdownRecursive.zsh)
 
-**Install the dependencies, download one file, and run the script.**
+**Install the dependencies, download a single file, and run the script.**
 
-You do **not** need to clone the repository, install Git, or download the complete project. The standalone script is all you need, together with its external dependencies.
+You do **not** need to clone the repository, install Git, or download the entire project. The standalone script is all you need, along with its external dependencies.
 
 ---
 
-## Get started
+## Getting started
 
-1. Install the system dependencies for your operating system.
-2. Install a supported Python version and MarkItDown.
-3. Download `MarkitdownRecursive.zsh` into `~/scripts/`.
-4. Run it on a folder. By default, it processes only files directly inside that folder. Add `--tree` to process its visible subfolders recursively.
+1. Install the dependencies for your operating system.
+2. Install a compatible version of Python and MarkItDown.
+3. Download `MarkitdownRecursive.zsh` to `~/Scripts/`.
+4. Run it on a folder. By default, it processes only the files directly inside that folder. Add `--tree` to recursively process its visible subfolders.
 
-> **Recommended environment:** Ubuntu on WSL2 or a native Linux distribution with GNU Findutils and GNU Coreutils. macOS setup instructions are also provided below.
+> **Recommended environment:** Ubuntu on WSL2 or a native Linux distribution with GNU Findutils and GNU Coreutils. Instructions for macOS are also provided below.
 
 ## 1. Install system dependencies
 
-Choose the instructions for your operating system.
+Select the instructions for your operating system.
 
 <details>
-<summary><strong>Windows — WSL2 with Ubuntu (recommended)</strong></summary>
+<summary><strong>Windows — WSL2 with Ubuntu</strong></summary>
 
 ### Step 1 — Install WSL2
 
-Open PowerShell as Administrator:
+Open PowerShell as an administrator:
 
 ```powershell
 wsl --install
 ```
 
-Restart Windows if requested. Open Ubuntu from the Start menu and complete its first-time setup.
+Restart Windows if prompted. Open Ubuntu from the Start menu and complete the initial setup.
 
-If WSL is already installed, check the distribution and WSL version:
+If WSL is already installed, you can check the installed distributions and the version they are using:
 
 ```powershell
 wsl --list --verbose
 ```
-
-Make sure Ubuntu uses WSL version 2.
 
 ### Step 2 — Install the packages
 
@@ -56,7 +54,6 @@ sudo apt install -y \
     findutils \
     coreutils \
     python3 \
-    python3-venv \
     curl
 ```
 
@@ -65,8 +62,6 @@ sudo apt install -y \
 ```bash
 python3 --version
 ```
-
-MarkItDown currently supports Python **3.10 through 3.14**. Python 3.15 is outside the current package's supported range. If Ubuntu's default Python is outside the supported range, install a compatible version before continuing.
 
 Continue to [Install Python and MarkItDown](#2-install-python-and-markitdown).
 
@@ -85,7 +80,6 @@ sudo apt install -y \
     findutils \
     coreutils \
     python3 \
-    python3-venv \
     curl
 ```
 
@@ -95,7 +89,7 @@ Check the Python version:
 python3 --version
 ```
 
-It must be **Python 3.10–3.14**. Python 3.15 is not supported by the current MarkItDown package. If your distribution's default Python is outside this range, install a compatible interpreter and use it to create the virtual environment.
+If your distribution's default Python version is outside the range supported by MarkItDown, install a compatible interpreter before continuing.
 
 </details>
 
@@ -117,18 +111,14 @@ Check the system Python version:
 python3 --version
 ```
 
-If it reports Python **3.10–3.14**, you can use `python3` in the virtual-environment instructions below.
-
-**Fedora 45 users:** Fedora 45 uses Python 3.15 as its default `python3`, which is outside MarkItDown's supported range. Install the compatible Python 3.14 interpreter:
+On Fedora 45, if you need an interpreter within the range supported by MarkItDown, install Python 3.14:
 
 ```bash
 sudo dnf install -y python3.14
 python3.14 --version
 ```
 
-Use `python3.14` when creating the virtual environment. Do not change Fedora's system-wide `python3` command.
-
-For more information, see [Fedora's Python 3.15 change](https://fedoraproject.org/wiki/Changes/Python3.15) and the [Fedora 3.14 package](https://packages.fedoraproject.org/pkgs/python3.14/python3.14/).
+Later, use `--python python3.14` when installing MarkItDown with pipx.
 
 </details>
 
@@ -145,13 +135,13 @@ sudo pacman -Syu --needed \
     curl
 ```
 
-Check that Python is compatible:
+Check the Python version:
 
 ```bash
 python --version
 ```
 
-It must be **Python 3.10–3.14**. If the system Python is outside this range, install a compatible interpreter and use it to create the virtual environment.
+If the system Python version is outside the range supported by MarkItDown, install a compatible interpreter before continuing.
 
 </details>
 
@@ -160,7 +150,7 @@ It must be **Python 3.10–3.14**. If the system Python is outside this range, i
 
 ### Step 1 — Install Homebrew
 
-If Homebrew is not installed, follow its official instructions: [brew.sh](https://brew.sh/).
+If you do not have Homebrew installed, follow its official instructions: [brew.sh](https://brew.sh/).
 
 ### Step 2 — Install Python and GNU utilities
 
@@ -174,9 +164,9 @@ brew install \
     coreutils
 ```
 
-### Step 3 — Put GNU utilities first in PATH
+### Step 3 — Put GNU utilities at the beginning of PATH
 
-macOS includes BSD versions of some commands. MarkitdownRecursive needs GNU versions of `find`, `sort`, `mv` and other utilities.
+macOS includes BSD versions of some commands. MarkitdownRecursive requires the GNU versions of `find`, `sort`, `mv`, and other utilities.
 
 Add Homebrew's GNU command directories to your Zsh configuration:
 
@@ -190,9 +180,9 @@ Reload the configuration:
 source "$HOME/.zshrc"
 ```
 
-If you launch the script from Bash or another shell, make sure the same GNU directories are in that shell's `PATH` too. The script inherits the environment of the shell that launches it.
+If you run the script from Bash or another shell, make sure the same GNU directories are also included in that shell's `PATH`. The script inherits the environment of the shell that starts it.
 
-### Step 4 — Verify GNU utilities
+### Step 4 — Verify the GNU utilities
 
 ```bash
 find --version
@@ -200,13 +190,75 @@ sort --version
 mv --version
 ```
 
-They must report GNU implementations.
+The output must identify them as GNU implementations.
 
 References: [Homebrew Findutils](https://formulae.brew.sh/formula/findutils) · [Homebrew Coreutils](https://formulae.brew.sh/formula/coreutils).
 
 </details>
 
-### Required utility features
+### Install pipx and configure it in PATH
+
+**pipx is the official and recommended method for installing MarkItDown** for both the Zsh and PowerShell versions of MarkitdownRecursive.
+
+pipx installs each Python application in an isolated environment, keeps its dependencies separate from those of other applications, and manages that environment automatically. It also places the application's commands in a directory included in `PATH`, allowing you to run `markitdown` from the terminal without activating a virtual environment.
+
+Installing pipx requires Python 3.11 or later. Select the instructions for your system:
+
+#### Windows — PowerShell
+
+With Python installed, open PowerShell and run:
+
+```powershell
+py -m pip install --user pipx
+py -m pipx ensurepath
+```
+
+`ensurepath` configures the user's `PATH` to include the pipx location and the directory where pipx exposes installed commands. Close and reopen PowerShell for the changes to take effect.
+
+#### Linux — Ubuntu / Debian
+
+```bash
+sudo apt update
+sudo apt install -y pipx
+pipx ensurepath
+```
+
+#### Linux — Fedora
+
+```bash
+sudo dnf install -y pipx
+pipx ensurepath
+```
+
+#### Linux — Arch Linux
+
+```bash
+sudo pacman -S --needed python-pipx
+pipx ensurepath
+```
+
+On Linux, pipx usually exposes installed commands in `~/.local/bin`. `pipx ensurepath` adds that directory to `PATH` when necessary.
+
+#### macOS — Homebrew
+
+```bash
+brew install pipx
+pipx ensurepath
+```
+
+On macOS, pipx also usually exposes installed commands in `~/.local/bin`. `pipx ensurepath` configures `PATH` so the terminal can find them.
+
+After running `pipx ensurepath`, close and reopen the terminal. Check that pipx is available:
+
+```bash
+pipx --version
+```
+
+If the command displays a version, pipx is installed and available in `PATH`. Continue with the MarkItDown installation.
+
+Official documentation: [Install pipx](https://pipx.pypa.io/stable/how-to/install-pipx.html) · [Configure pipx paths](https://pipx.pypa.io/latest/how-to/configure-paths.html).
+
+### Required GNU utility features
 
 The script uses GNU-specific options:
 
@@ -216,132 +268,114 @@ The script uses GNU-specific options:
 | `sort` | `-z` |
 | `mv` | `-nT` |
 
-The script checks for `sort -z` at startup. You can check it yourself with:
+When it starts, the script checks that `sort -z` is available. You can check it manually with:
 
 ```bash
 sort -z </dev/null
 ```
 
-On macOS, verify that `find`, `sort` and `mv` resolve to the GNU versions, not the default BSD versions.
+On macOS, verify that `find`, `sort`, and `mv` are the GNU versions and not the default BSD versions.
 
 ## 2. Install Python and MarkItDown
 
-MarkItDown provides the `markitdown` command used by the script. Its current package metadata requires **Python >=3.10 and <3.15** (Python 3.10–3.14). A virtual environment is recommended to keep its dependencies separate from system Python packages, but it is **not mandatory**. MarkitdownRecursive does not check whether a virtual environment is active; it checks whether the `markitdown` executable is available in `PATH` when the script starts.
+MarkItDown supports **Python 3.10 through 3.14**. pipx requires Python 3.11 or later to install and create the environments it manages; for this procedure, use an interpreter between Python 3.11 and 3.14.
 
-### Step 1 — Create a virtual environment
+### Step 1 — Install MarkItDown
 
-On WSL2, Ubuntu/Debian, and Linux distributions whose default `python3` is within the supported range, use:
-
-```bash
-mkdir -p "$HOME/.venvs"
-python3 -m venv "$HOME/.venvs/markitdown-recursive"
-```
-
-On Fedora 45, use the compatible Python 3.14 interpreter installed in the previous section:
+To support the widest possible range of formats, install MarkItDown with all its optional dependencies:
 
 ```bash
-mkdir -p "$HOME/.venvs"
-python3.14 -m venv "$HOME/.venvs/markitdown-recursive"
+pipx install "markitdown[all]"
 ```
 
-On other Fedora releases, use `python3` only if its version is within the supported range:
+This command installs MarkItDown with all available optional integrations.
+
+On Fedora 45, if you installed Python 3.14 in the previous section, explicitly specify that interpreter:
 
 ```bash
-mkdir -p "$HOME/.venvs"
-python3 -m venv "$HOME/.venvs/markitdown-recursive"
+pipx install --python python3.14 "markitdown[all]"
 ```
 
-On macOS with Homebrew Python 3.14:
+#### Selective installation — only the formats you need
+
+You do not have to install every optional integration. If you only need to convert specific types of documents, you can install the corresponding extras. For example, to support PDF, Word, PowerPoint, and Excel:
 
 ```bash
-mkdir -p "$HOME/.venvs"
-python3.14 -m venv "$HOME/.venvs/markitdown-recursive"
+pipx install "markitdown[pdf,docx,pptx,xlsx,xls]"
 ```
 
-### Step 2 — Activate it (recommended)
+The extras in this example correspond to:
 
-Activate the environment so its `markitdown` executable is added to the current shell's `PATH`. This activation is needed when you install MarkItDown in this virtual environment, unless you add the environment's `bin` directory to `PATH` another way.
+- `pdf`: PDF documents (`.pdf`).
+- `docx`: Word documents (`.docx`).
+- `pptx`: PowerPoint presentations (`.pptx`).
+- `xlsx`: Excel spreadsheets (`.xlsx`).
+- `xls`: Older-format Excel spreadsheets (`.xls`).
+
+You can replace or remove the names inside the brackets according to the formats you need. Combine multiple extras by separating them with commas, and keep the quotation marks around the entire specification.
+
+**Important:** use one of the two installation commands: `markitdown[all]` to install all integrations, or a selective list to install only some of them. If you have already installed MarkItDown with pipx and want to change the selected extras, first remove that installation and then run the appropriate command:
 
 ```bash
-source "$HOME/.venvs/markitdown-recursive/bin/activate"
+pipx uninstall markitdown
+pipx install "markitdown[pdf,docx,pptx,xlsx,xls]"
 ```
 
-### Step 3 — Install MarkItDown
+On Fedora 45, if you need to select Python 3.14, add `--python python3.14` to the `pipx install` command.
 
-For the broadest available format support:
+The available formats and extras may change between MarkItDown versions. Check the [official MarkItDown project](https://github.com/microsoft/markitdown) for the current list and installation instructions.
 
-```bash
-python -m pip install --upgrade pip
-python -m pip install 'markitdown[all]'
-```
+If your system uses a default interpreter outside the supported range, install and select a compatible version of Python first.
 
-You can instead install only the optional dependencies for formats you need. For example:
+**If you already have MarkItDown installed and can run the `markitdown` command from the terminal, you can skip the pipx and MarkItDown installation steps** and continue to the next section.
 
-```bash
-python -m pip install 'markitdown[pdf,docx,pptx,xlsx,xls]'
-```
+### Step 2 — Verify the installation
 
-The available extras and supported formats can change. Check the [official MarkItDown documentation](https://github.com/microsoft/markitdown) before choosing a smaller set.
-
-### Step 4 — Verify the installation
-
-Run these commands in the same shell environment you will use to launch MarkitdownRecursive:
+Open a new terminal and run:
 
 ```bash
 command -v markitdown
 markitdown --help
 ```
 
-Both commands should work. `command -v markitdown` should print the path to the executable, and `markitdown --help` should display its usage information.
+`command -v markitdown` should display the path to the executable, and `markitdown --help` should display its usage information. If both commands work, MarkItDown is ready to use with MarkitdownRecursive.
 
-If you are using the virtual environment created above, activate it first and also check its Python version:
-
-```bash
-python --version
-```
-
-It should report a supported version. The `markitdown` executable should resolve to the virtual environment. **The virtual environment does not have to be active in every setup.** If MarkItDown is installed in another Python environment or system-wide, the script can use it as long as the `markitdown` executable is available in `PATH` and was installed with a supported Python version. If you installed MarkItDown in the virtual environment, activate it again in each new terminal (or add its `bin` directory to `PATH`):
-
-```bash
-source "$HOME/.venvs/markitdown-recursive/bin/activate"
-```
-
-To leave the environment:
-
-```bash
-deactivate
-```
+Check the [official MarkItDown documentation](https://github.com/microsoft/markitdown) for more information about its supported formats.
 
 ## 3. Download the script
 
-You only need this one file:
+You only need this file:
 
 `MarkitdownRecursive.zsh`
 
-Create a `scripts` folder in your home directory:
+Create a `Scripts` folder in your home directory:
 
 ```bash
-mkdir -p "$HOME/scripts"
+mkdir -p "$HOME/Scripts"
 ```
 
-### Option A — Download from your browser
+### Option A — Download from a browser
 
 [**⬇️ Download MarkitdownRecursive.zsh**](https://github.com/LionnyRdguez/MarkdownTreeTools/releases/latest/download/MarkitdownRecursive.zsh)
 
-This link downloads the script asset attached to the latest GitHub Release. Use the release download for a stable, user-facing version.
+This link downloads the script file attached to the latest GitHub Release. Use the release download to get a stable version intended for users.
 
 Save the downloaded file here:
 
 ```text
-~/scripts/MarkitdownRecursive.zsh
+~/Scripts/MarkitdownRecursive.zsh
 ```
 
-**WSL users downloading from a Windows browser:** the browser usually saves files to Windows Downloads, not directly to the Linux home directory. From Ubuntu, copy the downloaded file into `~/scripts/`. For example (replace `<WindowsUser>` with your Windows account name):
+**For WSL users downloading from a Windows browser:** the browser will usually save files in the Windows Downloads folder, not directly in the Linux home directory. From Ubuntu, you can copy the downloaded file to `~/Scripts/` with the following command (replace `<WindowsUser>` with your Windows account name):
 
 ```bash
 cp "/mnt/c/Users/<WindowsUser>/Downloads/MarkitdownRecursive.zsh" \
-   "$HOME/scripts/MarkitdownRecursive.zsh"
+   "$HOME/Scripts/MarkitdownRecursive.zsh"
 ```
+
+You can also open your WSL distribution's `Scripts` folder from Windows File Explorer and copy and paste the downloaded file directly into that folder.
+
+When you copy the file from Windows to the WSL folder, Windows may create an additional file next to the script named `MarkitdownRecursive.zsh:Zone.Identifier`. This is a helper file containing information that indicates the script was downloaded from the Internet. It is not part of the script, and you can delete it without affecting how the script works.
 
 ### Option B — Download from the terminal
 
@@ -350,48 +384,67 @@ Run:
 ```bash
 curl -fL \
     "https://github.com/LionnyRdguez/MarkdownTreeTools/releases/latest/download/MarkitdownRecursive.zsh" \
-    -o "$HOME/scripts/MarkitdownRecursive.zsh"
+    -o "$HOME/Scripts/MarkitdownRecursive.zsh"
 ```
 
-`curl -fL` follows redirects and fails on an HTTP error; `-o` saves the file at the specified location.
+`curl -fL` follows redirects and fails if an HTTP error occurs; `-o` saves the file to the specified location.
 
 ### Make the script executable
 
-Use this command regardless of which download method you chose:
+Run this command regardless of which download method you chose:
 
 ```bash
-chmod +x "$HOME/scripts/MarkitdownRecursive.zsh"
+chmod +x "$HOME/Scripts/MarkitdownRecursive.zsh"
 ```
 
-Your installation should now look like this:
+Your installation should now have this structure:
 
 ```text
 Home directory
-└── scripts/
+└── Scripts/
     └── MarkitdownRecursive.zsh
 ```
 
-Typical locations are:
+Common locations are:
 
-- Linux / WSL2: `/home/your-username/scripts/MarkitdownRecursive.zsh`
-- macOS: `/Users/your-username/scripts/MarkitdownRecursive.zsh`
+- Linux / WSL2: `/home/your-user/Scripts/MarkitdownRecursive.zsh`
+- macOS: `/Users/your-user/Scripts/MarkitdownRecursive.zsh`
 
-> **You are ready to run the script.**
+> **You can now run the script.**
 
 ## 4. Run the script
 
-Make sure the `markitdown` executable is available in `PATH` in the shell environment that launches the script. If you installed MarkItDown in the virtual environment described in Section 2, activate that environment first. An active virtual environment is not otherwise required.
+### Create a permanent alias
 
-### Display help
+To avoid typing the full script path every time you want to use it, create the permanent `mark-rec` alias. This allows you to run it from any directory by typing only the alias.
+
+In Zsh, add the alias to your `~/.zshrc` configuration file:
+
+```zsh
+touch "$HOME/.zshrc"
+if ! grep -q '^alias mark-rec=' "$HOME/.zshrc"; then
+    cat >> "$HOME/.zshrc" <<'EOF'
+alias mark-rec='"$HOME/Scripts/MarkitdownRecursive.zsh"'
+EOF
+fi
+
+source "$HOME/.zshrc"
+```
+
+The change is permanent and will be applied automatically in new Zsh terminals. The `source` command also activates it in the current terminal.
+
+All examples in this section use `mark-rec`. If you choose not to create the alias, the equivalent full path is `"$HOME/Scripts/MarkitdownRecursive.zsh"`.
+
+### Display the help
 
 ```bash
-"$HOME/scripts/MarkitdownRecursive.zsh" --help
+mark-rec --help
 ```
 
 You can also use `-h`:
 
 ```bash
-"$HOME/scripts/MarkitdownRecursive.zsh" -h
+mark-rec -h
 ```
 
 ### Process a specific folder — default mode
@@ -399,26 +452,26 @@ You can also use `-h`:
 For example, to process your Documents folder:
 
 ```bash
-"$HOME/scripts/MarkitdownRecursive.zsh" "$HOME/Documents"
+mark-rec "$HOME/Documents"
 ```
 
-By default, the script processes only regular files directly inside the source folder. It does **not** process files in subfolders or create corresponding output subfolders.
+By default, the script processes only regular files directly inside the source folder. It does **not** process files in subfolders or create corresponding subfolders in the output directory.
 
 ### Process a folder and all its visible subfolders — recursive mode
 
 Add `--tree` to process the source folder and all its visible subfolders recursively:
 
 ```bash
-"$HOME/scripts/MarkitdownRecursive.zsh" "$HOME/Documents" --tree
+mark-rec "$HOME/Documents" --tree
 ```
 
 The option can also appear before the folder argument:
 
 ```bash
-"$HOME/scripts/MarkitdownRecursive.zsh" --tree "$HOME/Documents"
+mark-rec --tree "$HOME/Documents"
 ```
 
-Both forms have the same effect. In recursive mode, the output reproduces the visible directory structure, including empty subdirectories.
+Both forms have the same effect. In recursive mode, the output reproduces the visible directory structure, including empty subfolders.
 
 ### Process the current folder
 
@@ -428,30 +481,30 @@ Move to the folder you want to process:
 cd "$HOME/Documents"
 ```
 
-Run the script without a folder argument:
+Run the alias without specifying a folder:
 
 ```bash
-"$HOME/scripts/MarkitdownRecursive.zsh"
+mark-rec
 ```
 
-The current working directory is used as the source. To process it recursively:
+The current working directory will be used as the source. To process it recursively:
 
 ```bash
-"$HOME/scripts/MarkitdownRecursive.zsh" --tree
+mark-rec --tree
 ```
 
-### Process a folder whose name begins with a dash
+### Process a folder whose name begins with a hyphen
 
-Use `--` to tell the script that the following argument is the folder path, not an option:
+Use `--` to tell the script that the next argument is the folder path, not an option:
 
 ```bash
-"$HOME/scripts/MarkitdownRecursive.zsh" -- "-source-folder"
+mark-rec -- "-source-folder"
 ```
 
 You can combine it with recursive mode:
 
 ```bash
-"$HOME/scripts/MarkitdownRecursive.zsh" --tree -- "-source-folder"
+mark-rec --tree -- "-source-folder"
 ```
 
 ### Available arguments
@@ -459,60 +512,22 @@ You can combine it with recursive mode:
 | Argument | Description |
 |---|---|
 | `folder` | Optional source directory. If omitted, the current working directory is used. |
-| `--tree` | Process the source folder and all visible subfolders recursively. |
-| `-h` | Display help. |
-| `--help` | Display help. |
-| `--` | Treat the following argument as the source folder, even if its name begins with `-`. |
+| `--tree` | Processes the source folder and all its visible subfolders recursively. |
+| `-h` | Displays the help. |
+| `--help` | Displays the help. |
+| `--` | Treats the next argument as the source folder, even if its name begins with `-`. |
 
-The `--tree` option can appear before or after the source folder. Only one source directory can be supplied. Unknown or repeated options are rejected. The script does not provide a custom destination argument or an overwrite option.
+The `--tree` option can appear before or after the source folder. Only one source directory can be specified. Unknown or repeated options are rejected. The script does not provide an argument for customizing the destination or an option to overwrite files.
 
-## 5. Optional — Run it without typing the full path
-
-You can add `~/scripts` to your `PATH`. This lets you run the script by filename from any directory. Add the line to the startup file for the shell you use.
-
-**For Zsh**, run:
-
-```zsh
-touch "$HOME/.zshrc"
-grep -qxF 'export PATH="$HOME/scripts:$PATH"' "$HOME/.zshrc" || \
-    printf '\nexport PATH="$HOME/scripts:$PATH"\n' >> "$HOME/.zshrc"
-
-source "$HOME/.zshrc"
-```
-
-**For Bash**, run:
-
-```bash
-touch "$HOME/.bashrc"
-grep -qxF 'export PATH="$HOME/scripts:$PATH"' "$HOME/.bashrc" || \
-    printf '\nexport PATH="$HOME/scripts:$PATH"\n' >> "$HOME/.bashrc"
-
-source "$HOME/.bashrc"
-```
-
-Then you can run:
-
-```bash
-MarkitdownRecursive.zsh "$HOME/Documents"
-```
-
-For recursive processing:
-
-```bash
-MarkitdownRecursive.zsh "$HOME/Documents" --tree
-```
-
-This step is optional. Using the full path from Section 4 works without changing `PATH`.
-
-## 6. Understand the output
+## 5. Understand the results
 
 The output folder is created **inside the source folder**. Its name is the source folder's name followed by ` Markdown`.
 
-The processing mode determines which source entries are included in the output:
+The processing mode determines which source items are included in the output:
 
 ### Default mode — current folder only
 
-The script processes files directly inside the source folder. It does not process or reproduce subdirectories.
+The script processes files directly inside the source folder. It does not process or reproduce subfolders.
 
 **Before**
 
@@ -539,7 +554,7 @@ Documents/
 
 ### Recursive mode — `--tree`
 
-The script processes files in the source folder and all visible subfolders. It reproduces the directory structure and appends ` Markdown` to each output subdirectory name. Empty visible subdirectories are also reproduced.
+The script processes files in the source folder and all its visible subfolders. It reproduces the directory structure and appends ` Markdown` to the name of each output subfolder. Visible empty subfolders are also reproduced.
 
 **After running with `--tree`**
 
@@ -556,20 +571,20 @@ Documents/
         └── presentation.md
 ```
 
-The original source files are not modified or deleted.
+The original files in the source folder are not modified or deleted.
 
-### File handling rules
+### File processing rules
 
-| Source entry | What happens |
+| Source item | What happens |
 |---|---|
-| Visible regular non-Markdown file | Sent to MarkItDown for conversion, if it is within the selected processing scope. |
-| Existing `.md` file | Copied byte-for-byte without conversion. |
-| `.MD` and other case variants of `.md` | Copied and normalized to `.md`. |
-| Hidden file or directory | Skipped, including the contents of hidden directories. |
-| Symbolic link | Skipped; the target is not processed through the link. |
-| Special filesystem entry | Skipped. |
-| Existing destination file | Never overwritten. |
-| Filename collision | The first successful result is kept; later collisions are skipped. |
+| Visible regular file that is not Markdown | It is sent to MarkItDown for conversion, provided it is within the scope of the selected processing mode. |
+| Existing `.md` file | It is copied byte for byte, without conversion. |
+| `.MD` and other uppercase/lowercase variants of `.md` | They are copied, and the extension is normalized to `.md`. |
+| Hidden file or directory | It is skipped, including the contents of hidden directories. |
+| Symbolic link | It is skipped; the target is not processed through the link. |
+| Special filesystem entry | It is skipped. |
+| Existing destination file | It is never overwritten. |
+| Filename collision | The first successful result is kept; subsequent collisions are skipped. |
 
 Only the final extension is removed:
 
@@ -579,58 +594,107 @@ data.v2.xlsx     → data.v2.md
 README           → README.md
 ```
 
-The script recognizes `.md` files case-insensitively. Other visible regular files are sent to MarkItDown without filtering by extension. Actual conversion depends on the installed MarkItDown version and the optional dependencies you installed.
+The script recognizes `.md` files without distinguishing between uppercase and lowercase. Other visible regular files are sent to MarkItDown without filtering by extension. Whether they can actually be converted depends on the installed version of MarkItDown and the optional dependencies you installed.
 
 ### Existing results and filename collisions
 
-The script never overwrites an existing destination file. This applies both to files left by earlier runs and to collisions within the same run.
+The script never overwrites an existing destination file. This applies both to files left over from previous runs and to collisions that occur during the same run.
 
-For example, `report.docx` and `report.pdf` both target `report.md`. Files are processed in deterministic lexical order; the first candidate that successfully produces the destination is preserved and a later file with the same destination is skipped.
+For example, `report.docx` and `report.pdf` generate the same destination: `report.md`. Files are processed in deterministic lexicographic order; the first candidate that successfully creates the destination is kept, and any later file with the same destination is skipped.
 
-If you need to regenerate a file, inspect and back up the existing result before removing or moving it.
+If you need to generate a file again, review and back up the existing result before deleting or moving it.
 
-## 7. Exit codes
+### Understanding the final execution summary
+
+When it finishes, MarkitdownRecursive displays a summary containing the processed folder, the selected mode, and the execution results. For example:
+
+```text
+================ MarkItDown Summary ================
+Source:                        /home/alex/Documents
+Mode:                          Tree (--tree)
+Destination:                   /home/alex/Documents/Documents Markdown
+Regular files found:           12
+Successfully converted:        8
+Failed conversions:            1
+Existing Markdown copied:      2
+Skipped (destination exists):  1
+Skipped (name collision):      0
+Skipped symlinks:              0
+Skipped special files:          0
+Folder creation errors:        0
+Traversal errors:              0
+Temporary cleanup errors:      0
+====================================================
+Process finished with errors. Review the messages above.
+```
+
+The values are illustrative. The actual summary depends on the files found and the results of the run.
+
+The main fields mean the following:
+
+- **Source:** absolute path of the source folder.
+- **Mode:** processing mode. `Current folder only` means that only the source folder was processed; `Tree (--tree)` means that its visible subfolders were also traversed.
+- **Destination:** path of the folder where the Markdown results are saved.
+- **Regular files found:** number of visible regular files included within the scope of processing.
+- **Successfully converted:** number of files that MarkItDown converted successfully and whose results were saved.
+- **Failed conversions:** number of files that could not be processed successfully. This may include read errors, conversion errors, destination-folder preparation errors, result validation errors, or save errors.
+- **Existing Markdown copied:** number of existing Markdown files copied without conversion.
+- **Skipped (destination exists):** number of files skipped because their destination already existed, either before the run started or because it appeared during conversion. The script does not overwrite these files.
+- **Skipped (name collision):** number of files skipped because another file processed during the same run had already generated the same destination filename.
+- **Skipped symlinks:** number of symbolic links skipped. The script does not follow these links or process their targets.
+- **Skipped special files:** number of entries that are not regular files, such as sockets, pipes, or devices, which are skipped to avoid unwanted reads.
+- **Folder creation errors:** number of errors while creating or validating destination directories, especially when reproducing subfolders in `--tree` mode.
+- **Traversal errors:** indicates whether problems occurred while traversing the source tree. A nonzero value means that `find` could not complete the traversal; therefore, some files may not have been detected.
+- **Temporary cleanup errors:** number of errors detected while attempting to remove temporary directories. The script retries cleaning up pending directories when it finishes; if a warning appears, check the path indicated in the terminal.
+
+A conversion error does not necessarily stop the processing of the remaining files. Therefore, some files may be converted successfully while others are counted under `Failed conversions`. Also review the individual messages displayed during execution to identify which files need attention.
+
+If the summary reports errors, the exit code will normally be `1`. See the next section for all exit codes and what they mean.
+
+## 6. Exit codes
 
 | Code | Meaning |
 |---:|---|
 | `0` | Processing completed successfully. |
-| `1` | Processing completed with one or more file, directory, traversal or cleanup errors. |
-| `2` | Invalid arguments, source path, missing dependency or invalid output directory prevented startup. |
+| `1` | Processing completed with one or more file, directory, tree traversal, or cleanup errors. |
+| `2` | Invalid arguments, source path, missing dependency, or invalid output directory prevented execution from starting. |
 | `130` | Interrupted with Ctrl+C (SIGINT). |
-| `143` | Terminated with SIGTERM. |
+| `143` | Terminated by SIGTERM. |
 
-A conversion error does not necessarily stop the rest of the files from being processed. Check the final terminal summary when the exit code is non-zero.
+A conversion error does not necessarily stop the processing of the remaining files. When the exit code is not zero, review the final summary displayed in the terminal.
 
-## 8. Troubleshooting
+## 7. Troubleshooting
 
 <details>
 <summary><strong>markitdown: command not found</strong></summary>
 
-If you installed MarkItDown in the recommended virtual environment, activate it:
+If you installed MarkItDown using pipx, configure `PATH` again:
 
 ```bash
-source "$HOME/.venvs/markitdown-recursive/bin/activate"
+pipx ensurepath
 ```
 
-If you installed it in another environment, make sure that environment's executable directory is in `PATH`. Then check:
+Close and reopen the terminal. Then check that the command is available:
 
 ```bash
 command -v markitdown
 ```
+
+If you installed it using another method, check that the location of its executable is included in `PATH`.
 
 </details>
 
 <details>
 <summary><strong>sort: invalid option -- z</strong></summary>
 
-The script needs GNU Coreutils. Install it and make sure the GNU version of `sort` is first in `PATH`. On macOS, check the Homebrew `gnubin` configuration.
+The script requires GNU Coreutils. Install it and make sure the GNU version of `sort` comes first in `PATH`. On macOS, check the Homebrew `gnubin` configuration.
 
 </details>
 
 <details>
 <summary><strong>find: unknown predicate -samefile</strong></summary>
 
-The script needs GNU Findutils. Install it and verify:
+The script requires GNU Findutils. Install it and check the version:
 
 ```bash
 find --version
@@ -641,51 +705,51 @@ find --version
 <details>
 <summary><strong>mv does not recognize -nT</strong></summary>
 
-The script needs GNU Coreutils. Verify that `mv --version` reports GNU Coreutils, not BSD `mv`.
+The script requires GNU Coreutils. Verify that `mv --version` reports GNU Coreutils and not BSD `mv`.
 
 </details>
 
 <details>
 <summary><strong>A document could not be converted</strong></summary>
 
-The format may not be supported by your installed MarkItDown version, or the optional dependencies for that format may be missing. Check the terminal error and the [official MarkItDown documentation](https://github.com/microsoft/markitdown).
+The format may not be supported by the installed version of MarkItDown, or the optional dependencies for that format may be missing. Check the error displayed in the terminal and consult the [official MarkItDown documentation](https://github.com/microsoft/markitdown).
 
 </details>
 
 <details>
 <summary><strong>An existing file was skipped</strong></summary>
 
-This is intentional: existing destination files are never overwritten. Inspect and back up the existing output before removing or moving it.
+This behavior is intentional: existing destination files are never overwritten. Review and back up the existing result before deleting or moving it.
 
 </details>
 
 <details>
 <summary><strong>The output directory was rejected</strong></summary>
 
-The output root cannot be a symbolic link or a non-directory file. Nested destination directories are checked too. Inspect the reported path before changing it.
+The output root folder cannot be a symbolic link or a non-directory file. Nested destination directories are also checked. Review the indicated path before modifying it.
 
 </details>
 
-## 9. Update the script
+## 8. Update the script
 
-To replace your installed copy with the latest version published in a GitHub Release, run:
+To install or update the script to the latest version published in a GitHub Release, run:
 
 ```bash
 curl -fL \
     "https://github.com/LionnyRdguez/MarkdownTreeTools/releases/latest/download/MarkitdownRecursive.zsh" \
-    -o "$HOME/scripts/MarkitdownRecursive.zsh" \
-    && chmod +x "$HOME/scripts/MarkitdownRecursive.zsh"
+    -o "$HOME/Scripts/MarkitdownRecursive.zsh" \
+    && chmod +x "$HOME/Scripts/MarkitdownRecursive.zsh"
 ```
 
-This downloads the standalone script asset from the latest release. Development changes are not intended for regular installations.
+This downloads the standalone script file attached to the latest release. Development changes are not intended for regular user installations.
 
 ## Additional resources
 
-- [MarkitdownRecursive repository](https://github.com/LionnyRdguez/MarkdownTreeTools)
+- [MarkdownTreeTools repository](https://github.com/LionnyRdguez/MarkdownTreeTools)
 - [MarkItDown — installation and supported formats](https://github.com/microsoft/markitdown)
 - [Microsoft — Install WSL](https://learn.microsoft.com/windows/wsl/install/)
 - [Homebrew](https://brew.sh/)
 - [GNU Findutils](https://www.gnu.org/software/findutils/)
 - [GNU Coreutils](https://www.gnu.org/software/coreutils/)
 
-**For contributors:** The complete repository contains the source tree, automated tests, fixtures and reference results. They are not needed to use the standalone script.
+**For contributors:** the full repository contains the source tree, automated tests, sample files, and reference outputs. You do not need any of these to use the standalone script.
