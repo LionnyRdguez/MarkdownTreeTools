@@ -12,7 +12,7 @@
 
 This section introduces each tool currently available in the suite.
 
-### ![MarkitdownRecursive](assets/icon-markitdownrecursive.png)
+### ![MarkitdownRecursive](assets/Icon_MarkitdownRecursive.png)
 
 **MarkitdownRecursive** converts supported documents within a directory into individual Markdown files. It can process subdirectories recursively and preserves the original folder structure in the generated output. This makes it useful for converting a collection of documents to Markdown while keeping the files organized.
 
@@ -32,7 +32,7 @@ Use it when your source material includes documents such as PDF files, Word docu
 
 ---
 
-### ![MarkdownMerger](assets/icon-markdownmerger.png)
+### ![MarkdownMerger](assets/Icon_MarkdownMerger.png)
 
 **MarkdownMerger** collects existing `.md` and `.markdown` files from a directory and combines their contents into a single Markdown document. It supports both non-recursive collection from a single folder and recursive collection, which automatically traverses all subdirectories and gathers the documents found in them. It also adds file delimiters and source metadata so that the combined document retains information about where each section came from.
 
