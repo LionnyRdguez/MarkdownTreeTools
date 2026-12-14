@@ -16,12 +16,15 @@ Este manual explica cómo instalar los requisitos en Windows, descargar Markitdo
 
 ## Primeros pasos
 
-1. Instala Python. Para preparar este manual se utilizó la versión 3.14.
-2. Instala MarkItDown y sus dependencias opcionales.
-3. Comprueba que el comando `markitdown` esté disponible en PowerShell.
-4. Descarga `MarkitdownRecursive.ps1` desde la versión más reciente publicada en GitHub Releases.
-5. (Recomendado) Crea el alias `mark-rec` para ejecutar la herramienta con un comando más corto.
-6. Abre una terminal en la carpeta que quieras procesar y ejecuta el script.
+1. Instala Python 3.14 si todavía no tienes Python 3.11 o posterior en tu equipo.
+2. Instala `pipx` y configúralo en el `PATH` siguiendo las instrucciones de este manual.
+3. Instala MarkItDown mediante `pipx`.
+4. Comprueba que el comando `markitdown` esté disponible en PowerShell.
+5. Descarga `MarkitdownRecursive.ps1` desde la versión más reciente publicada en GitHub Releases.
+6. Crea el alias permanente `mark-rec` para ejecutar la herramienta con un comando más corto.
+7. Abre una terminal en la carpeta que quieras procesar y ejecuta `mark-rec`.
+
+**¿Ya tienes MarkItDown instalado?** Si puedes ejecutar `markitdown` desde la terminal y funciona correctamente, puedes omitir la instalación de Python, `pipx` y MarkItDown. No necesitas cambiar tu instalación actual; pasa directamente a descargar el script.
 
 El script crea una carpeta de salida Markdown **dentro de la carpeta de origen**. No modifica ni elimina los archivos originales.
 
@@ -44,6 +47,28 @@ MarkItDown es una aplicación de Python. La versión 3.14 se utilizó para la in
 
 ## 2. Instalar Python
 
+Para instalar `pipx` necesitas Python 3.11 o posterior. Este manual utiliza Python 3.14.
+
+Puedes instalar Python de cualquiera de estas dos maneras:
+
+### Opción A — Instalar desde PowerShell con WinGet
+
+Si tienes disponible el administrador de paquetes WinGet, abre PowerShell y ejecuta:
+
+```powershell
+winget install --id Python.Python.3.14 -e
+```
+
+Cuando termine la instalación, cierra PowerShell y abre una nueva terminal. Comprueba que Python esté disponible:
+
+```powershell
+py --version
+```
+
+La versión mostrada debería ser Python 3.14.x.
+
+### Opción B — Utilizar el instalador de Python
+
 Descarga el instalador para Windows desde la página oficial de [descargas de Python para Windows](https://www.python.org/downloads/windows/). Selecciona el instalador de Python 3.14 para Windows (64 bits), que es la versión utilizada al preparar este manual.
 
 Ejecuta el instalador. Asegúrate de incluir Python Launcher y habilita la opción **Add python.exe to PATH** cuando aparezca.
@@ -56,78 +81,126 @@ py --version
 
 La versión mostrada debería ser Python 3.14.x.
 
+> Si instalaste Python desde Microsoft Store y el comando `py` no está disponible, utiliza `python` en su lugar en los comandos de instalación de este manual.
+
 ## 3. Instalar y configurar MarkItDown
 
 MarkItDown realiza la conversión de los documentos. MarkitdownRecursive ejecuta la aplicación de línea de comandos `markitdown`; no incluye el conversor ni sus paquetes de Python.
 
-### Paso 1 — Actualizar pip
+**`pipx` es el método oficial de instalación de MarkItDown para MarkitdownRecursive**, tanto en la versión PowerShell como en la versión Zsh. `pipx` instala MarkItDown y sus dependencias en un entorno aislado, administra ese entorno automáticamente y expone el comando `markitdown` en el `PATH`, sin que tengas que activar ni gestionar manualmente ningún entorno virtual.
+
+Si ya tienes MarkItDown instalado y el comando `markitdown` funciona desde la terminal, puedes omitir los pasos de instalación de esta sección.
+
+### Paso 1 — Instalar pipx
+
+El procedimiento depende del sistema operativo. Sigue las instrucciones correspondientes a tu equipo.
+
+#### Windows — PowerShell
+
+Instala `pipx` para tu usuario:
 
 ```powershell
-py -m pip install --upgrade pip
+py -m pip install --user pipx
 ```
 
-### Paso 2 — Instalar MarkItDown
-
-Para obtener la mayor compatibilidad posible con distintos formatos, instala el extra `all`:
+A continuación, localiza el directorio donde se instaló `pipx.exe` y ejecuta `ensurepath` para incorporar las rutas necesarias al `PATH` de usuario:
 
 ```powershell
-py -m pip install "markitdown[all]"
+$PipxScripts = py -c "import sysconfig; print(sysconfig.get_path('scripts', scheme='nt_user'))"
+& (Join-Path $PipxScripts "pipx.exe") ensurepath
 ```
 
-Esto instala MarkItDown y sus dependencias opcionales para una amplia variedad de formatos e integraciones. Esta es la opción de instalación utilizada en la configuración de Windows documentada.
+Cierra PowerShell y abre una nueva ventana para que se apliquen los cambios del `PATH`.
 
-**¿Por qué instalar `all`?** MarkItDown utiliza paquetes opcionales para procesar distintos tipos de documentos y ofrecer determinadas funcionalidades. Instalar todos los extras reduce la posibilidad de descubrir posteriormente que un formato necesita un paquete adicional.
+#### macOS — Terminal (Zsh)
 
-#### Opcional — Instalar solo el soporte para determinados formatos
+Si tienes [Homebrew](https://brew.sh/) instalado, ejecuta:
 
-También puedes instalar únicamente los extras correspondientes a los formatos que esperas convertir. Por ejemplo:
+```zsh
+brew install pipx
+pipx ensurepath
+```
+
+Cierra y vuelve a abrir la terminal después de ejecutar los comandos.
+
+#### Linux — Terminal
+
+En Ubuntu 23.04 o posterior y Debian 12 o posterior, utiliza:
+
+```bash
+sudo apt update
+sudo apt install pipx
+pipx ensurepath
+```
+
+En Fedora, utiliza:
+
+```bash
+sudo dnf install pipx
+pipx ensurepath
+```
+
+Para otras distribuciones, consulta las instrucciones oficiales de instalación de [`pipx`](https://pipx.pypa.io/stable/how-to/install-pipx.html) y utiliza el paquete proporcionado por la distribución cuando esté disponible.
+
+### Paso 2 — Comprobar pipx
+
+Abre una terminal nueva y ejecuta:
 
 ```powershell
-py -m pip install "markitdown[pdf,docx,pptx,xlsx,xls]"
+pipx --version
 ```
 
-Este ejemplo solicita soporte para PDF, Word, PowerPoint y Excel. No incluye todas las integraciones opcionales que se instalan con `markitdown[all]`.
+Debe mostrarse el número de versión instalado. Si el comando no se reconoce, comprueba que hayas ejecutado `pipx ensurepath` y reinicia la terminal.
 
-Los formatos y extras disponibles pueden cambiar entre versiones de MarkItDown. Consulta el [proyecto oficial de MarkItDown](https://github.com/microsoft/markitdown) para conocer las instrucciones de instalación y los formatos compatibles actualmente.
+### Paso 3 — Instalar MarkItDown
 
-### Paso 3 — Reiniciar PowerShell
+Para disponer de compatibilidad con la mayor variedad posible de formatos, instala MarkItDown junto con todas sus dependencias opcionales:
 
-Cierra la ventana actual de PowerShell y abre una nueva para que la sesión cargue los cambios recientes en la configuración del entorno.
+```powershell
+pipx install "markitdown[all]"
+```
+
+Este es el procedimiento estándar para las nuevas instalaciones. No se documentan instalaciones alternativas mediante `pip` para evitar configuraciones distintas entre usuarios.
+
+#### Instalación selectiva — solo los formatos que necesitas
+
+Si no necesitas todos los formatos, puedes instalar únicamente las dependencias opcionales correspondientes a los tipos de archivos que vayas a convertir. Por ejemplo, para PDF, Word, PowerPoint y Excel:
+
+```powershell
+pipx install "markitdown[pdf,docx,pptx,xlsx,xls]"
+```
+
+Los extras de este ejemplo corresponden a:
+
+- `pdf`: documentos PDF (`.pdf`).
+- `docx`: documentos Word (`.docx`).
+- `pptx`: presentaciones PowerPoint (`.pptx`).
+- `xlsx`: hojas de cálculo Excel (`.xlsx`).
+- `xls`: hojas de cálculo Excel del formato antiguo (`.xls`).
+
+Sustituye o elimina los nombres dentro de los corchetes según los formatos que necesites. Puedes combinar varios extras separándolos con comas, pero conserva las comillas alrededor de toda la especificación.
+
+**Importante:** utiliza uno de los dos comandos de instalación: `markitdown[all]` para instalar todas las integraciones o la lista selectiva para instalar solo algunas. Si ya habías instalado MarkItDown con otra selección de extras y quieres cambiarla, primero elimina esa instalación de `pipx` y luego instala la nueva selección:
+
+```powershell
+pipx uninstall markitdown
+pipx install "markitdown[pdf,docx,pptx,xlsx,xls]"
+```
+
+Los formatos y extras disponibles pueden cambiar entre versiones de MarkItDown. Consulta el [proyecto oficial de MarkItDown](https://github.com/microsoft/markitdown) para conocer la lista vigente y sus instrucciones de instalación.
 
 ### Paso 4 — Comprobar MarkItDown
 
-Ejecuta:
+En PowerShell, ejecuta:
 
 ```powershell
 Get-Command markitdown
 markitdown --help
 ```
 
-El primer comando debería mostrar la ruta de `markitdown.exe`. El segundo debería mostrar la información de ayuda del conversor.
+El primer comando debería mostrar la ubicación del ejecutable `markitdown`. El segundo debería mostrar la información de ayuda del conversor.
 
-**Importante:** MarkitdownRecursive no busca entornos de Python ni activa uno automáticamente. Comprueba si existe un ejecutable llamado `markitdown` disponible en la variable `PATH` de la sesión actual de PowerShell. El comando debe funcionar en la misma sesión desde la que ejecutes el script.
-
-### Si no se encuentra `markitdown`
-
-Localiza el directorio `Scripts` asociado a la instalación de Python:
-
-```powershell
-py -c "import sysconfig; print(sysconfig.get_path('scripts'))"
-```
-
-Comprueba si ese directorio contiene `markitdown.exe`. Si es así, añade el directorio `Scripts` que mostró el comando a la variable `Path` de usuario de Windows:
-
-1. Abre **Inicio** y busca **Editar las variables de entorno de tu cuenta**.
-2. Selecciona la entrada `Path` en Variables de usuario y pulsa **Editar**.
-3. Añade el directorio `Scripts` mostrado por el comando anterior.
-4. Guarda los cambios y cierra todas las ventanas de PowerShell.
-5. Abre una nueva ventana de PowerShell y ejecuta nuevamente `Get-Command markitdown`.
-
-No añadas el directorio `site-packages` a `Path`. El ejecutable normalmente se encuentra en el directorio `Scripts` de Python.
-
-### Tamaño aproximado de la instalación
-
-El script de PowerShell ocupa aproximadamente **65 KB**. La instalación completa de MarkItDown mediante `markitdown[all]` requirió alrededor de **120 MB de descargas de paquetes** en el registro de instalación utilizado para este manual. El tamaño final instalado puede variar según las versiones de los paquetes y el entorno de instalación.
+Si ambos comandos funcionan, MarkItDown está listo para utilizarse desde MarkitdownRecursive.
 
 ## 4. Descargar MarkitdownRecursive
 
@@ -173,11 +246,7 @@ Test-Path -LiteralPath "$HOME\Scripts\MarkitdownRecursive.ps1"
 
 El resultado debería ser `True`.
 
-También puedes consultar la ayuda integrada del script antes de realizar una conversión:
-
-```powershell
-& "$HOME\Scripts\MarkitdownRecursive.ps1" -Help
-```
+La ayuda integrada del script (`-Help`) estará disponible después de crear el alias `mark-rec`, como se explica en la sección 5.
 
 Si PowerShell bloquea la ejecución del script debido a la directiva de ejecución configurada, no establezcas `Unrestricted` como solución general. Comprueba la directiva con:
 
@@ -189,92 +258,11 @@ Si el equipo está administrado por una organización, sigue sus políticas. En 
 
 ## 5. Ejecutar el script manualmente
 
-Antes de ejecutar el script, comprueba que MarkItDown esté disponible en la sesión actual de PowerShell:
+### 5.1 Crear el alias permanente `mark-rec`
 
-```powershell
-Get-Command markitdown
-```
+Para no tener que escribir la ruta completa del script cada vez que quieras utilizarlo, crea un alias permanente de PowerShell llamado `mark-rec`. El alias se guardará en tu perfil de PowerShell y se cargará automáticamente cada vez que abras una nueva sesión.
 
-Si el comando falla, vuelve a la sección 3.
-
-### 5.1 Mostrar la ayuda
-
-```powershell
-& "$HOME\Scripts\MarkitdownRecursive.ps1" -Help
-```
-
-La ayuda muestra los parámetros y las principales reglas de procesamiento.
-
-### 5.2 Ejecutarlo en la carpeta actual
-
-Esta es la forma habitual de utilizar la herramienta:
-
-1. Abre en el Explorador de archivos la carpeta que quieres procesar.
-2. Haz clic derecho en un espacio vacío dentro de esa carpeta.
-3. Selecciona **Abrir en Terminal** (*Open in Terminal*).
-4. En la terminal, confirma que la ubicación actual sea la carpeta que quieres procesar:
-
-```powershell
-Get-Location
-```
-
-5. Ejecuta el script sin especificar una ruta:
-
-```powershell
-& "$HOME\Scripts\MarkitdownRecursive.ps1"
-```
-
-El directorio actual del sistema de archivos de PowerShell se utiliza automáticamente como carpeta de origen. De forma predeterminada, solo se procesan los archivos que están directamente dentro de esa carpeta; las subcarpetas no se incluyen.
-
-Para incluir también las subcarpetas, añade `-Tree`:
-
-```powershell
-& "$HOME\Scripts\MarkitdownRecursive.ps1" -Tree
-```
-
-### 5.3 Procesar una carpeta indicando su ruta
-
-También puedes procesar una carpeta sin abrir una terminal dentro de ella. Proporciona su ruta mediante `-SourcePath`:
-
-```powershell
-& "$HOME\Scripts\MarkitdownRecursive.ps1" -SourcePath "D:\Work\Reports"
-```
-
-Para incluir las subcarpetas:
-
-```powershell
-& "$HOME\Scripts\MarkitdownRecursive.ps1" -SourcePath "D:\Work\Reports" -Tree
-```
-
-La carpeta de origen también puede pasarse como primer argumento posicional:
-
-```powershell
-& "$HOME\Scripts\MarkitdownRecursive.ps1" "D:\Work\Reports"
-```
-
-Utiliza siempre comillas alrededor de las rutas que contengan espacios. Por ejemplo:
-
-```powershell
-& "$HOME\Scripts\MarkitdownRecursive.ps1" -SourcePath "$HOME\My Documents\Research Papers" -Tree
-```
-
-### 5.4 Parámetros disponibles
-
-| Parámetro | Descripción |
-|---|---|
-| `-SourcePath` | Carpeta de origen. Si se omite, se utiliza el directorio actual del sistema de archivos de PowerShell. |
-| `-Tree` | Procesa la carpeta de origen y todas sus subcarpetas visibles de forma recursiva. |
-| `-Help` | Muestra la información de ayuda integrada. |
-
-La carpeta de origen puede proporcionarse como primer argumento posicional. Solo se acepta una carpeta de origen. El script no ofrece un parámetro para establecer un destino personalizado ni una opción para sobrescribir archivos.
-
-## 6. Crear el alias `mark-rec`
-
-No es necesario escribir la ruta completa del script cada vez que quieras ejecutarlo. Puedes crear un alias de PowerShell llamado `mark-rec` y utilizar ese comando para iniciar la herramienta.
-
-El alias se guarda en tu perfil de PowerShell, por lo que se carga automáticamente cada vez que abres una nueva sesión.
-
-### Paso 1 — Abrir o crear tu perfil de PowerShell
+#### Paso 1 — Abrir o crear tu perfil de PowerShell
 
 Ejecuta estos comandos:
 
@@ -290,7 +278,7 @@ notepad $PROFILE
 
 Esto crea la carpeta y el archivo del perfil si todavía no existen y, después, abre el perfil en el Bloc de notas.
 
-### Paso 2 — Añadir el alias
+#### Paso 2 — Añadir el alias
 
 Añade esta línea al perfil:
 
@@ -300,7 +288,7 @@ Set-Alias -Name mark-rec -Value "$HOME\Scripts\MarkitdownRecursive.ps1"
 
 Guarda el archivo y cierra el Bloc de notas.
 
-### Paso 3 — Reiniciar PowerShell y comprobar el alias
+#### Paso 3 — Reiniciar PowerShell y comprobar el alias
 
 Cierra la terminal actual y abre una nueva ventana de PowerShell. Ejecuta:
 
@@ -310,27 +298,88 @@ Get-Alias mark-rec
 
 PowerShell debería mostrar que `mark-rec` apunta a `MarkitdownRecursive.ps1`.
 
-Ahora puedes ejecutar la herramienta con:
+A partir de ahora, utiliza `mark-rec` para ejecutar la herramienta. Si decides no crear el alias, puedes iniciar el script escribiendo directamente su ruta:
+
+```powershell
+& "$HOME\Scripts\MarkitdownRecursive.ps1"
+```
+
+Los ejemplos restantes de este manual utilizan el alias `mark-rec`.
+
+> Los perfiles de PowerShell son específicos de cada entorno de ejecución. Si utilizas tanto Windows PowerShell 5.1 como PowerShell 7, añade el alias al perfil de cada uno para poder utilizarlo en ambos.
+
+### 5.2 Mostrar la ayuda
+
+```powershell
+mark-rec -Help
+```
+
+La ayuda muestra los parámetros y las principales reglas de procesamiento.
+
+### 5.3 Ejecutarlo en la carpeta actual
+
+Esta es la forma habitual de utilizar la herramienta:
+
+1. Abre en el Explorador de archivos la carpeta que quieres procesar.
+2. Haz clic derecho en un espacio vacío dentro de esa carpeta.
+3. Selecciona **Abrir en Terminal** (*Open in Terminal*).
+4. En la terminal, confirma que la ubicación actual sea la carpeta que quieres procesar:
+
+```powershell
+Get-Location
+```
+
+5. Ejecuta el script:
 
 ```powershell
 mark-rec
 ```
 
-Para incluir las subcarpetas visibles:
+El directorio actual del sistema de archivos de PowerShell se utiliza automáticamente como carpeta de origen. De forma predeterminada, solo se procesan los archivos que están directamente dentro de esa carpeta; las subcarpetas no se incluyen.
+
+Para incluir también las subcarpetas, añade `-Tree`:
 
 ```powershell
 mark-rec -Tree
 ```
 
-El alias acepta los mismos parámetros que el script. Por ejemplo:
+### 5.4 Procesar una carpeta indicando su ruta
+
+También puedes procesar una carpeta sin abrir una terminal dentro de ella. Proporciona su ruta mediante `-SourcePath`:
+
+```powershell
+mark-rec -SourcePath "D:\Work\Reports"
+```
+
+Para incluir las subcarpetas:
 
 ```powershell
 mark-rec -SourcePath "D:\Work\Reports" -Tree
 ```
 
-**Nota:** Los perfiles de PowerShell son específicos de cada entorno de ejecución. Si utilizas tanto Windows PowerShell 5.1 como PowerShell 7, añade el alias al perfil de cada uno para poder utilizarlo en ambos.
+La carpeta de origen también puede pasarse como primer argumento posicional:
 
-## 7. Comprender los resultados
+```powershell
+mark-rec "D:\Work\Reports"
+```
+
+Utiliza siempre comillas alrededor de las rutas que contengan espacios. Por ejemplo:
+
+```powershell
+mark-rec -SourcePath "$HOME\My Documents\Research Papers" -Tree
+```
+
+### 5.5 Parámetros disponibles
+
+| Parámetro | Descripción |
+|---|---|
+| `-SourcePath` | Carpeta de origen. Si se omite, se utiliza el directorio actual del sistema de archivos de PowerShell. |
+| `-Tree` | Procesa la carpeta de origen y todas sus subcarpetas visibles de forma recursiva. |
+| `-Help` | Muestra la información de ayuda integrada. |
+
+La carpeta de origen puede proporcionarse como primer argumento posicional. Solo se acepta una carpeta de origen. El script no ofrece un parámetro para establecer un destino personalizado ni una opción para sobrescribir archivos.
+
+## 6. Comprender los resultados
 
 La carpeta de salida se crea **dentro de la carpeta de origen**. Su nombre es el nombre de la carpeta de origen seguido de ` Markdown`.
 
@@ -348,7 +397,7 @@ C:\Users\Alex\Documents\Documents Markdown
 
 Los archivos originales no se modifican ni se eliminan.
 
-### 7.1 Modo predeterminado — Solo la carpeta actual
+### 6.1 Modo predeterminado — Solo la carpeta actual
 
 Supongamos que la carpeta de origen contiene:
 
@@ -375,7 +424,7 @@ Documents\
 
 La carpeta `Projects` no se procesa en el modo predeterminado.
 
-### 7.2 Modo recursivo — `-Tree`
+### 6.2 Modo recursivo — `-Tree`
 
 Después de ejecutar el script con `-Tree`:
 
@@ -394,7 +443,7 @@ Documents\
 
 La salida reproduce los subdirectorios visibles. Cada subdirectorio reproducido recibe el sufijo ` Markdown`. También se reproducen los subdirectorios visibles que estén vacíos.
 
-### 7.3 Reglas de procesamiento de archivos
+### 6.3 Reglas de procesamiento de archivos
 
 | Entrada de origen | Comportamiento |
 |---|---|
@@ -413,7 +462,7 @@ El script considera que una entrada está oculta si su nombre comienza con un pu
 
 Otras entradas de tipo *reparse point*, como algunos marcadores de posición de servicios en la nube, no se tratan automáticamente como enlaces simbólicos. Leer un archivo disponible únicamente en línea puede provocar que el proveedor de almacenamiento en la nube lo descargue.
 
-### 7.4 Nombres de los archivos de salida
+### 6.4 Nombres de los archivos de salida
 
 El script elimina únicamente la última extensión y añade `.md`:
 
@@ -427,7 +476,7 @@ El script elimina únicamente la última extensión y añade `.md`:
 
 Los archivos Markdown existentes se copian sin conversión. Los demás archivos regulares visibles se envían a MarkItDown sin filtrar por extensión. La posibilidad de convertirlos depende de la versión instalada de MarkItDown y de las dependencias opcionales disponibles.
 
-### 7.5 Archivos existentes y colisiones de nombres
+### 6.5 Archivos existentes y colisiones de nombres
 
 El script nunca sobrescribe un archivo de destino existente. Esto protege los resultados de ejecuciones anteriores.
 
@@ -442,13 +491,13 @@ Ambos producirían `report.md`. El script procesa las entradas siguiendo un orde
 
 Si necesitas generar nuevamente un resultado, revisa y guarda una copia de seguridad del archivo existente antes de eliminarlo o moverlo. El script no incluye intencionalmente un modo automático de sobrescritura.
 
-### 7.6 Archivos temporales
+### 6.6 Archivos temporales
 
 Durante el procesamiento, el script crea un directorio temporal con un nombre único dentro del directorio de destino correspondiente. El archivo Markdown temporal se valida antes de trasladarlo a su destino definitivo.
 
 El script intenta eliminar los directorios temporales después de procesar cada archivo y realiza una limpieza final si es necesario. Si Windows u otro proceso impide la limpieza, el script informa de un error de eliminación de archivos temporales. Si ocurre, comprueba la ruta indicada.
 
-## 8. Interpretar el resumen final
+## 7. Interpretar el resumen final
 
 Al terminar una ejecución, el script muestra un resumen similar al siguiente:
 
@@ -489,7 +538,7 @@ Contadores importantes:
 
 Un error de conversión no detiene automáticamente el procesamiento de los demás archivos. Revisa los mensajes y el resumen final para identificar los archivos que requieren atención.
 
-## 9. Códigos de salida
+## 8. Códigos de salida
 
 | Código | Significado |
 |---:|---|
@@ -500,21 +549,15 @@ Un error de conversión no detiene automáticamente el procesamiento de los dem�
 
 Si ejecutas el comando desde otro script o proceso de automatización, el código de salida puede consultarse mediante `$LASTEXITCODE` cuando el script se inicia como un proceso independiente de PowerShell. En una ejecución interactiva, revisa el resumen final y los mensajes de error.
 
-## 10. Flujos de trabajo habituales
+## 9. Flujos de trabajo habituales
 
-Los siguientes ejemplos muestran primero el comando utilizando la ruta completa del script. Cuando hayas configurado el alias `mark-rec`, se muestra inmediatamente después la alternativa más corta.
+Los siguientes ejemplos utilizan el alias permanente `mark-rec`, creado al principio de la sección 5.
 
 ### Flujo A — Convertir la carpeta abierta en Terminal
 
 Este es el flujo de trabajo recomendado para el uso cotidiano. En el Explorador de archivos, abre la carpeta que quieras procesar, haz clic derecho en un espacio vacío dentro de ella y selecciona **Abrir en Terminal** (*Open in Terminal*).
 
 Para convertir únicamente los archivos que están directamente dentro de esa carpeta:
-
-```powershell
-& "$HOME\Scripts\MarkitdownRecursive.ps1"
-```
-
-Con el alias:
 
 ```powershell
 mark-rec
@@ -527,12 +570,6 @@ No necesitas indicar ninguna ruta porque el script utiliza automáticamente el d
 Utiliza esta opción cuando quieras procesar un proyecto completo, una colección de informes o un árbol de directorios:
 
 ```powershell
-& "$HOME\Scripts\MarkitdownRecursive.ps1" -Tree
-```
-
-Con el alias:
-
-```powershell
 mark-rec -Tree
 ```
 
@@ -543,24 +580,12 @@ La jerarquía de directorios se reproduce en la carpeta de salida Markdown.
 Utiliza esta opción cuando la terminal esté abierta en otra ubicación y quieras especificar directamente la carpeta de origen:
 
 ```powershell
-& "$HOME\Scripts\MarkitdownRecursive.ps1" -SourcePath "D:\Projects\Research" -Tree
-```
-
-Con el alias:
-
-```powershell
 mark-rec -SourcePath "D:\Projects\Research" -Tree
 ```
 
 ### Flujo D — Procesar una carpeta cuya ruta contiene espacios
 
 Escribe la ruta completa entre comillas:
-
-```powershell
-& "$HOME\Scripts\MarkitdownRecursive.ps1" -SourcePath "D:\My Documents\Research Papers" -Tree
-```
-
-Con el alias:
 
 ```powershell
 mark-rec -SourcePath "D:\My Documents\Research Papers" -Tree
@@ -573,19 +598,13 @@ Ejecuta el script normalmente. Los archivos `.md` existentes se copian byte por 
 Desde una terminal abierta en la carpeta de origen:
 
 ```powershell
-& "$HOME\Scripts\MarkitdownRecursive.ps1"
-```
-
-Con el alias:
-
-```powershell
 mark-rec
 ```
 
 ### Flujo F — Volver a ejecutar después de corregir archivos que dieron error
 
 1. Lee el resumen final e identifica las conversiones fallidas.
-2. Comprueba que esté instalado el soporte necesario para el formato correspondiente en MarkItDown.
+2. Comprueba que MarkItDown tenga instalado el soporte necesario para el formato correspondiente.
 3. Corrige el archivo de origen si está dañado o no puede leerse.
 4. Inspecciona la carpeta de salida existente.
 5. Guarda una copia de seguridad o mueve cualquier resultado existente que quieras generar nuevamente.
@@ -594,18 +613,12 @@ mark-rec
 Para una carpeta abierta en Terminal:
 
 ```powershell
-& "$HOME\Scripts\MarkitdownRecursive.ps1"
-```
-
-Con el alias:
-
-```powershell
 mark-rec
 ```
 
 Recuerda que los archivos de destino existentes no se sobrescriben automáticamente.
 
-## 11. Solución de problemas
+## 10. Solución de problemas
 
 ### No se encontró `markitdown` en PATH
 
@@ -615,19 +628,19 @@ Comprueba:
 
 ```powershell
 Get-Command markitdown
-py -m pip show markitdown
-py -c "import sysconfig; print(sysconfig.get_path('scripts'))"
+pipx list
+pipx ensurepath
 ```
 
-Si `markitdown.exe` se encuentra en el directorio `Scripts` mostrado, añade ese directorio a `Path` de usuario y abre una nueva ventana de PowerShell.
+Comprueba que `pipx list` muestre MarkItDown. Si no aparece, instálalo con `pipx install "markitdown[all]"` o utiliza la instalación selectiva explicada en el paso 3. Después de ejecutar `pipx ensurepath`, cierra y vuelve a abrir PowerShell.
 
 ### No se pudo convertir un documento
 
 Es posible que el formato no sea compatible con la versión instalada de MarkItDown o que falte una dependencia opcional.
 
 - Lee el error mostrado para ese archivo.
-- Consulta la [documentación oficial de MarkItDown](https://github.com/microsoft/markitdown).
-- Instala el extra opcional necesario mediante `py -m pip`.
+- Consulta la [documentación oficial de MarkItDown](https://github.com/microsoft/markitdown) para comprobar qué extra necesita ese formato.
+- Si falta un extra, cambia la selección de instalación siguiendo las instrucciones del paso 3. Incluye en el nuevo comando todos los extras que quieras conservar.
 - Vuelve a ejecutar el script después de comprobar que el comando `markitdown` funciona.
 
 ### Se omitió un archivo existente
@@ -672,19 +685,17 @@ Set-Alias -Name mark-rec -Value "$HOME\Scripts\MarkitdownRecursive.ps1"
 
 El script intenta eliminar automáticamente los archivos y directorios temporales. Si la limpieza falla, el resumen final informa del número de errores y una advertencia en la consola identifica la ruta afectada. Cierra las aplicaciones que puedan estar utilizando esos archivos y, después, inspecciona y elimina el directorio temporal indicado si es seguro hacerlo.
 
-## 12. Actualizar el script y sus dependencias
+## 11. Actualizar el script y sus dependencias
 
 ### Actualizar MarkItDown
 
-Para actualizar MarkItDown y sus dependencias:
+Para actualizar MarkItDown a la versión más reciente disponible:
 
 ```powershell
-py -m pip install --upgrade "markitdown[all]"
+pipx upgrade markitdown
 ```
 
-Si originalmente instalaste solo algunos extras, actualiza utilizando la misma selección en lugar de cambiar accidentalmente a `all`.
-
-Después, comprueba el comando:
+Después, comprueba que el comando siga funcionando:
 
 ```powershell
 Get-Command markitdown
@@ -706,7 +717,9 @@ El alias seguirá funcionando porque apunta a esta ruta del archivo. Si guardast
 - [Repositorio MarkdownTreeTools](https://github.com/LionnyRdguez/MarkdownTreeTools)
 - [GitHub Releases — Descargar MarkitdownRecursive.ps1](https://github.com/LionnyRdguez/MarkdownTreeTools/releases/latest/download/MarkitdownRecursive.ps1)
 - [Microsoft MarkItDown — Instalación y formatos compatibles](https://github.com/microsoft/markitdown)
+- [pipx — Instrucciones oficiales de instalación](https://pipx.pypa.io/stable/how-to/install-pipx.html)
 - [Descargas de Python para Windows](https://www.python.org/downloads/windows/)
+- [Microsoft Learn — Instalar Python desde la terminal con WinGet](https://learn.microsoft.com/en-us/windows/dev-environment/python)
 - [Microsoft — Uso de alias en PowerShell](https://learn.microsoft.com/powershell/scripting/learn/shell/using-aliases)
 - [Microsoft — Perfiles de PowerShell](https://learn.microsoft.com/powershell/module/microsoft.powershell.core/about/about_profiles)
 - [Microsoft — Directivas de ejecución de PowerShell](https://learn.microsoft.com/powershell/module/microsoft.powershell.core/about/about_execution_policies)
