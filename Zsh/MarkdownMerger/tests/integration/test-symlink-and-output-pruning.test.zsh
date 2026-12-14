@@ -23,7 +23,7 @@ EXTERNAL_DIR="$WORK_DIR/external"
 EXTERNAL_FILE="$EXTERNAL_DIR/external.md"
 
 OUTPUT_DIR="$SOURCE_DIR/symlink-pruning Markdown Merged"
-DOCUMENT="$OUTPUT_DIR/symlink-pruningMarkdownContextTree.md"
+DOCUMENT="$OUTPUT_DIR/symlink-pruning Context_Tree.md"
 
 mkdir -p "$NESTED_DIR" "$OLD_OUTPUT_DIR" "$EXTERNAL_DIR"
 

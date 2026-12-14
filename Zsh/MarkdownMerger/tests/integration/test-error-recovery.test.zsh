@@ -91,7 +91,7 @@ assert_contains 'could not enumerate directory blocked-dir' "$STRICT_LOG_CONTENT
 CONTINUE_SOURCE="$WORK_DIR/continue-recovery"
 CONTINUE_BLOCKED_DIR="$CONTINUE_SOURCE/blocked-dir"
 CONTINUE_OUTPUT_DIR="$CONTINUE_SOURCE/continue-recovery Markdown Merged"
-CONTINUE_DOCUMENT="$CONTINUE_OUTPUT_DIR/continue-recoveryMarkdownContextTree.md"
+CONTINUE_DOCUMENT="$CONTINUE_OUTPUT_DIR/continue-recovery Context_Tree.md"
 
 mkdir -p "$CONTINUE_BLOCKED_DIR"
 

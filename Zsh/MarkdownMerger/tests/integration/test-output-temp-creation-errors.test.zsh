@@ -45,7 +45,7 @@ chmod +x "$MOCK_BIN/mktemp"
 
 SOURCE_DIR="$WORK_DIR/output-temp-failure"
 OUTPUT_DIR="$SOURCE_DIR/output-temp-failure Markdown Merged"
-DOCUMENT="$OUTPUT_DIR/output-temp-failureMarkdownContextTree.md"
+DOCUMENT="$OUTPUT_DIR/output-temp-failure Context_Tree.md"
 
 SOURCE_FILE="$SOURCE_DIR/input.md"
 MKTEMP_MARKER="$WORK_DIR/output-temp-mktemp-called"

@@ -37,7 +37,7 @@ printf '%s\n' 'Plain text only.' > "$NO_MD_SOURCE/notes.txt"
 printf '%s\n' 'Hidden Markdown.' > "$NO_MD_SOURCE/.hidden/secret.md"
 
 NO_MD_OUTPUT_DIR="$NO_MD_SOURCE/empty-source Markdown Merged"
-NO_MD_DOCUMENT="$NO_MD_OUTPUT_DIR/empty-sourceMarkdownContext.md"
+NO_MD_DOCUMENT="$NO_MD_OUTPUT_DIR/empty-source Context.md"
 NO_MD_LOG="$WORK_DIR/no-markdown.log"
 
 run_merger "$NO_MD_LOG" "$NO_MD_SOURCE"
@@ -55,7 +55,7 @@ assert_contains 'No Markdown files found.' "$(cat "$NO_MD_LOG")"
 EXISTING_DIR_SOURCE="$WORK_DIR/preexisting-dir"
 EXISTING_DIR_OUTPUT="$EXISTING_DIR_SOURCE/preexisting-dir Markdown Merged"
 EXISTING_DIR_SENTINEL="$EXISTING_DIR_OUTPUT/keep.txt"
-EXISTING_DIR_DOCUMENT="$EXISTING_DIR_OUTPUT/preexisting-dirMarkdownContext.md"
+EXISTING_DIR_DOCUMENT="$EXISTING_DIR_OUTPUT/preexisting-dir Context.md"
 
 mkdir -p "$EXISTING_DIR_OUTPUT"
 printf '%s\n' 'KEEP_EXISTING_DIRECTORY' > "$EXISTING_DIR_SENTINEL"
@@ -128,7 +128,7 @@ assert_equal 'KEEP_EXTERNAL_DIRECTORY' "$(cat "$EXTERNAL_SENTINEL")"
 
 REPEAT_SOURCE="$WORK_DIR/repeat-run"
 REPEAT_OUTPUT="$REPEAT_SOURCE/repeat-run Markdown Merged"
-REPEAT_DOCUMENT="$REPEAT_OUTPUT/repeat-runMarkdownContext.md"
+REPEAT_DOCUMENT="$REPEAT_OUTPUT/repeat-run Context.md"
 
 mkdir -p "$REPEAT_SOURCE"
 printf '%s\n' '# Original document' 'ORIGINAL_CONTENT_MARKER' \
@@ -164,7 +164,7 @@ assert_equal "$ORIGINAL_OUTPUT" "$SECOND_OUTPUT"
 
 NAMED_SOURCE="$WORK_DIR/archive mArKdOwN"
 NAMED_OUTPUT="$NAMED_SOURCE/archive mArKdOwN Merged"
-NAMED_DOCUMENT="$NAMED_OUTPUT/archiveMarkdownContext.md"
+NAMED_DOCUMENT="$NAMED_OUTPUT/archive mArKdOwN Context.md"
 
 mkdir -p "$NAMED_SOURCE"
 printf '%s\n' '# Archive document' 'ARCHIVE_CONTENT_MARKER' \

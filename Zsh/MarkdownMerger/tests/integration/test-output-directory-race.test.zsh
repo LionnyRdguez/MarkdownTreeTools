@@ -46,7 +46,7 @@ chmod +x "$MOCK_BIN/mkdir"
 
 SOURCE_DIR="$WORK_DIR/output-directory-race"
 OUTPUT_DIR="$SOURCE_DIR/output-directory-race Markdown Merged"
-DOCUMENT="$OUTPUT_DIR/output-directory-raceMarkdownContextTree.md"
+DOCUMENT="$OUTPUT_DIR/output-directory-race Context_Tree.md"
 
 SOURCE_FILE="$SOURCE_DIR/input.md"
 RACE_MARKER="$WORK_DIR/mkdir-race-triggered"

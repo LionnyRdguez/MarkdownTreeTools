@@ -37,7 +37,7 @@ printf '%s\n' '# Special filename' 'SPECIAL_CONTENT_MARKER' \
 LOG="$WORK_DIR/merger.log"
 
 OUTPUT_DIR="$SOURCE_DIR/content-format Markdown Merged"
-DOCUMENT="$OUTPUT_DIR/content-formatMarkdownContextTree.md"
+DOCUMENT="$OUTPUT_DIR/content-format Context_Tree.md"
 
 if zsh -f "$SCRIPT_PATH" --tree "$SOURCE_DIR" > "$LOG" 2>&1; then
     EXIT_CODE=0

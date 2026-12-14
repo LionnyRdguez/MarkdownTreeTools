@@ -88,7 +88,7 @@ run_signal_case() {
     local source_dir="$case_root/$case_name"
 
     local output_dir="$source_dir/$case_name Markdown Merged"
-    local document="$output_dir/${case_name}MarkdownContextTree.md"
+    local document="$output_dir/${case_name} Context_Tree.md"
     local source_file="$source_dir/input.md"
 
     local log_file="$case_root/process.log"

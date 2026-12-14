@@ -44,7 +44,7 @@ BLOCKED_NAME='blocked "quoted" \ branch'
 BLOCKED_DIR="$SOURCE_DIR/$BLOCKED_NAME"
 
 OUTPUT_DIR="$SOURCE_DIR/warning-jsonl Markdown Merged"
-DOCUMENT="$OUTPUT_DIR/warning-jsonlMarkdownContextTree.md"
+DOCUMENT="$OUTPUT_DIR/warning-jsonl Context_Tree.md"
 
 mkdir -p "$BLOCKED_DIR"
 

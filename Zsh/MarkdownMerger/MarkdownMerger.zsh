@@ -232,22 +232,13 @@ fi
 
 OUTPUT_ROOT="${SOURCE_DIR}/${OUTPUT_DIR_NAME}"
 
-# The document name is based on the source directory name. The suffix "Markdown"
-# is removed when present, and all literal spaces are then removed.
-DOCUMENT_STEM="$SOURCE_NAME"
-if [[ "${SOURCE_NAME:l}" == *markdown ]]; then
-  if (( ${#SOURCE_NAME} > 8 )); then
-    DOCUMENT_STEM="${SOURCE_NAME[1,$(( ${#SOURCE_NAME} - 8 ))]}"
-  else
-    DOCUMENT_STEM=""
-  fi
-fi
-DOCUMENT_STEM="${DOCUMENT_STEM// /}"
-
+# The document name preserves the original source directory name, including
+# spaces and any occurrence of the word "Markdown".
+# Only the mode-specific suffix is appended.
 if (( TREE_MODE )); then
-  OUTPUT_FILE="${OUTPUT_ROOT}/${DOCUMENT_STEM}MarkdownContextTree.md"
+  OUTPUT_FILE="${OUTPUT_ROOT}/${SOURCE_NAME} Context_Tree.md"
 else
-  OUTPUT_FILE="${OUTPUT_ROOT}/${DOCUMENT_STEM}MarkdownContext.md"
+  OUTPUT_FILE="${OUTPUT_ROOT}/${SOURCE_NAME} Context.md"
 fi
 
 # The source directory must be readable and searchable before traversal starts.

@@ -44,7 +44,7 @@ SOURCE_DIR="$WORK_DIR/no-usable-files"
 BLOCKED_DIR="$SOURCE_DIR/blocked-dir"
 
 OUTPUT_DIR="$SOURCE_DIR/no-usable-files Markdown Merged"
-DOCUMENT="$OUTPUT_DIR/no-usable-filesMarkdownContextTree.md"
+DOCUMENT="$OUTPUT_DIR/no-usable-files Context_Tree.md"
 
 FIND_MARKER="$WORK_DIR/find-failure-called"
 LOG="$WORK_DIR/no-usable-files.log"

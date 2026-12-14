@@ -14,9 +14,11 @@ No necesitas clonar el repositorio, instalar Git, Python ni MarkItDown. Markdown
 
 1. Instala Zsh, GNU Findutils y GNU Coreutils para tu sistema operativo.
 2. Descarga `MarkdownMerger.zsh` directamente mediante el [enlace de descarga](https://github.com/LionnyRdguez/MarkdownTreeTools/releases/latest/download/MarkdownMerger.zsh).
-3. Guarda el script en una ubicación cómoda, por ejemplo `~/scripts/`.
-4. Dale permiso de ejecución y ejecútalo sobre un directorio.
-5. Añade `--tree` antes del argumento del directorio cuando quieras buscar recursivamente.
+3. Guarda el script en la carpeta `~/Scripts/`.
+4. Dale permiso de ejecución al archivo.
+5. Crea el alias `mark-mer` siguiendo las instrucciones de la sección [Descargar el script](#2-descargar-el-script).
+6. Ejecuta el programa escribiendo `mark-mer` y los argumentos correspondientes.
+7. Añade `--tree` antes del argumento del directorio cuando quieras buscar recursivamente.
 
 [**Descargar MarkdownMerger.zsh**](https://github.com/LionnyRdguez/MarkdownTreeTools/releases/latest/download/MarkdownMerger.zsh)
 
@@ -28,7 +30,7 @@ Markdown Merger necesita Zsh y las versiones GNU de Findutils y Coreutils. Utili
 
 Selecciona las instrucciones correspondientes a tu sistema operativo.
 
-### Windows — WSL2 con Ubuntu (recomendado)
+### Windows — WSL2 con Ubuntu
 
 Markdown Merger se ejecuta dentro de Linux, no directamente desde PowerShell ni desde el Símbolo del sistema. WSL2 proporciona un entorno Ubuntu dentro de Windows.
 
@@ -48,11 +50,11 @@ Reinicia Windows si se solicita. Abre Ubuntu desde el menú Inicio y completa la
 wsl --list --verbose
 ```
 
-Asegúrate de que Ubuntu utilice WSL versión 2. Consulta la guía oficial de Microsoft: [Instalar WSL](https://learn.microsoft.com/es-es/windows/wsl/install).
+Consulta la guía oficial de Microsoft: [Instalar WSL](https://learn.microsoft.com/es-es/windows/wsl/install).
 
 **Paso 2 — Instalar las dependencias dentro de Ubuntu**
 
-Ejecuta estos comandos en la terminal de Ubuntu, no en PowerShell:
+Ejecuta estos comandos en la terminal de Ubuntu:
 
 ```bash
 sudo apt update
@@ -178,29 +180,28 @@ Solo necesitas un archivo:
 
 `MarkdownMerger.zsh`
 
-No necesitas descargar los tests, los fixtures, el historial del repositorio ni el proyecto completo.
 
-**Paso 1 — Crear una carpeta para scripts**
+**Paso 1 — Crear la carpeta Scripts**
 
 ```bash
-mkdir -p "$HOME/scripts"
+mkdir -p "$HOME/Scripts"
 ```
 
 **Paso 2 — Descargar el script**
 
-Utiliza el [enlace de descarga directa](https://github.com/LionnyRdguez/MarkdownTreeTools/releases/latest/download/MarkdownMerger.zsh) para descargar `MarkdownMerger.zsh`. El enlace descarga el archivo del script, no la página de lanzamientos.
+Utiliza el [enlace de descarga directa](https://github.com/LionnyRdguez/MarkdownTreeTools/releases/latest/download/MarkdownMerger.zsh) para descargar `MarkdownMerger.zsh`.
 
 Guárdalo o muévelo a esta ubicación:
 
 ```text
-~/scripts/MarkdownMerger.zsh
+~/Scripts/MarkdownMerger.zsh
 ```
 
 **Usuarios de WSL que descargan desde un navegador de Windows:** las descargas del navegador suelen guardarse en el sistema de archivos de Windows. Desde Ubuntu, copia el archivo a tu directorio personal de Linux. Sustituye `TuUsuarioDeWindows` por el nombre de tu cuenta de Windows:
 
 ```bash
 cp "/mnt/c/Users/TuUsuarioDeWindows/Downloads/MarkdownMerger.zsh" \
-   "$HOME/scripts/MarkdownMerger.zsh"
+   "$HOME/Scripts/MarkdownMerger.zsh"
 ```
 
 También puedes descargar el script directamente desde WSL:
@@ -208,34 +209,18 @@ También puedes descargar el script directamente desde WSL:
 ```bash
 curl -fL \
   "https://github.com/LionnyRdguez/MarkdownTreeTools/releases/latest/download/MarkdownMerger.zsh" \
-  -o "$HOME/scripts/MarkdownMerger.zsh"
+  -o "$HOME/Scripts/MarkdownMerger.zsh"
 ```
 
 **Paso 3 — Conceder permiso de ejecución**
 
 ```bash
-chmod +x "$HOME/scripts/MarkdownMerger.zsh"
+chmod +x "$HOME/Scripts/MarkdownMerger.zsh"
 ```
 
-**Paso 4 — Comprobar la descarga**
+**Paso 4 — Crear un alias de comando**
 
-```bash
-"$HOME/scripts/MarkdownMerger.zsh" --help
-```
-
-La información de uso debe aparecer en la terminal. Si el comando no puede ejecutarse, comprueba los permisos del archivo y confirma que Zsh esté instalado.
-
-La instalación debe quedar así:
-
-```text
-Directorio personal
-└── scripts/
-    └── MarkdownMerger.zsh
-```
-
-### Opcional — Crear un alias de comando
-
-Puedes crear un alias corto para no tener que escribir la ruta completa del script cada vez que quieras ejecutarlo. Los ejemplos utilizan `mark-mer` y suponen que guardaste el script en `~/scripts/MarkdownMerger.zsh`.
+Crea el alias `mark-mer` para que puedas ejecutar Markdown Merger sin escribir la ruta completa del script. Este será el comando que se utilizará en los ejemplos del manual. Se supone que guardaste el script en `~/Scripts/MarkdownMerger.zsh`.
 
 Elige las instrucciones correspondientes al shell que utilizas.
 
@@ -243,7 +228,7 @@ Elige las instrucciones correspondientes al shell que utilizas.
 
 ```zsh
 touch "$HOME/.zshrc"
-ALIAS_LINE="alias mark-mer='\"\$HOME/scripts/MarkdownMerger.zsh\"'"
+ALIAS_LINE="alias mark-mer='\"\$HOME/Scripts/MarkdownMerger.zsh\"'"
 grep -qxF "$ALIAS_LINE" "$HOME/.zshrc" || printf '%s\n' "$ALIAS_LINE" >> "$HOME/.zshrc"
 source "$HOME/.zshrc"
 ```
@@ -252,30 +237,28 @@ source "$HOME/.zshrc"
 
 ```bash
 touch "$HOME/.bashrc"
-ALIAS_LINE="alias mark-mer='\"\$HOME/scripts/MarkdownMerger.zsh\"'"
+ALIAS_LINE="alias mark-mer='\"\$HOME/Scripts/MarkdownMerger.zsh\"'"
 grep -qxF "$ALIAS_LINE" "$HOME/.bashrc" || printf '%s\n' "$ALIAS_LINE" >> "$HOME/.bashrc"
 source "$HOME/.bashrc"
 ```
 
 Estos comandos añaden el alias solo si todavía no existe y después recargan la configuración del shell. La ruta del script queda entre comillas, por lo que también funciona si el directorio personal contiene espacios.
 
-A partir de ese momento puedes ejecutar Markdown Merger con el comando abreviado:
+**Paso 5 — Comprobar la instalación**
 
 ```bash
-# Mostrar la ayuda
 mark-mer --help
-
-# Procesar un directorio
-mark-mer "$HOME/Documents"
-
-# Procesar un directorio recursivamente
-mark-mer --tree "$HOME/Documents"
-
-# Continuar después de errores recuperables
-mark-mer --continue "$HOME/Documents"
 ```
 
-Si guardaste el script en una ubicación distinta de `~/scripts/MarkdownMerger.zsh`, sustituye esa ruta en la definición de `ALIAS_LINE` por su ubicación real. Si `mark-mer` ya está siendo utilizado por otro comando o alias, elige otro nombre y sustitúyelo en esa misma línea.
+La información de uso debe aparecer en la terminal. Si el comando no puede ejecutarse, comprueba los permisos del archivo, confirma que Zsh esté instalado y verifica que hayas creado el alias en la configuración del shell que estás utilizando.
+
+La instalación debe quedar así:
+
+```text
+Directorio personal
+└── Scripts/
+    └── MarkdownMerger.zsh
+```
 
 Los alias pertenecen al shell interactivo. Estarán disponibles en nuevas terminales interactivas después de cargar la configuración, pero no se incorporan automáticamente a los scripts de shell no interactivos. Siempre puedes ejecutar el programa utilizando su ruta completa.
 
@@ -284,7 +267,7 @@ Los alias pertenecen al shell interactivo. Estarán disponibles en nuevas termin
 La sintaxis del comando es:
 
 ```bash
-MarkdownMerger.zsh [OPTIONS] [DIRECTORY]
+mark-mer [OPTIONS] [DIRECTORY]
 ```
 
 - `DIRECTORY` es opcional. Si se omite, se utiliza el directorio de trabajo actual.
@@ -306,7 +289,7 @@ Las opciones desconocidas o repetidas se rechazan. El script no admite un separa
 ### Mostrar la ayuda
 
 ```bash
-"$HOME/scripts/MarkdownMerger.zsh" --help
+mark-mer --help
 ```
 
 ### Procesar una carpeta específica — modo predeterminado
@@ -314,7 +297,7 @@ Las opciones desconocidas o repetidas se rechazan. El script no admite un separa
 Por ejemplo, procesa los archivos Markdown que están directamente dentro de Documents:
 
 ```bash
-"$HOME/scripts/MarkdownMerger.zsh" "$HOME/Documents"
+mark-mer "$HOME/Documents"
 ```
 
 El modo predeterminado es **no recursivo**. Recopila únicamente archivos regulares `.md` y `.markdown` que se encuentren directamente dentro del directorio de origen. No examina los subdirectorios.
@@ -324,7 +307,7 @@ El modo predeterminado es **no recursivo**. Recopila únicamente archivos regula
 Coloca `--tree` antes del argumento del directorio:
 
 ```bash
-"$HOME/scripts/MarkdownMerger.zsh" --tree "$HOME/Documents"
+mark-mer --tree "$HOME/Documents"
 ```
 
 El modo recursivo examina el directorio de origen y sus subdirectorios válidos. Excluye los directorios ocultos, los enlaces simbólicos y los directorios de resultados generados anteriormente.
@@ -334,19 +317,19 @@ El modo recursivo examina el directorio de origen y sus subdirectorios válidos.
 Utiliza `--continue` cuando quieras que el programa omita determinados archivos o subdirectorios ilegibles, no disponibles o problemáticos y continúe procesando los demás elementos:
 
 ```bash
-"$HOME/scripts/MarkdownMerger.zsh" --continue "$HOME/Documents"
+mark-mer --continue "$HOME/Documents"
 ```
 
 Combina ambas opciones cuando necesites una recopilación recursiva con recuperación de errores:
 
 ```bash
-"$HOME/scripts/MarkdownMerger.zsh" --tree --continue "$HOME/Documents"
+mark-mer --tree --continue "$HOME/Documents"
 ```
 
 Las opciones pueden proporcionarse en cualquier orden, siempre que aparezcan antes del directorio:
 
 ```bash
-"$HOME/scripts/MarkdownMerger.zsh" --continue --tree "$HOME/Documents"
+mark-mer --continue --tree "$HOME/Documents"
 ```
 
 `--continue` no permite recuperarse de fallos del almacenamiento temporal, de la escritura del documento ni de su publicación. Esos errores siguen siendo fatales.
@@ -362,13 +345,13 @@ cd "$HOME/Documents"
 Ejecuta el script sin indicar un directorio:
 
 ```bash
-"$HOME/scripts/MarkdownMerger.zsh"
+mark-mer
 ```
 
 Se utilizará el directorio de trabajo actual. Para recopilarlo recursivamente:
 
 ```bash
-"$HOME/scripts/MarkdownMerger.zsh" --tree
+mark-mer --tree
 ```
 
 ## 4. Comprender los resultados
@@ -386,7 +369,7 @@ Documents/
 ├── Projects/
 │   └── plan.md
 └── Documents Markdown Merged/
-    └── DocumentsMarkdownContext.md
+    └── Documents Context.md
 ```
 
 Sin `--tree`, se incluyen `notes.md` y `meeting.markdown`. `Projects/plan.md` no se incluye porque está dentro de un subdirectorio.
@@ -402,7 +385,7 @@ Documents/
 ├── Projects/
 │   └── plan.md
 └── Documents Markdown Merged/
-    └── DocumentsMarkdownContextTree.md
+    └── Documents Context_Tree.md
 ```
 
 El archivo anidado `Projects/plan.md` se incluye en el documento combinado. El resultado sigue siendo un solo archivo Markdown; no se vuelve a crear el árbol de directorios original.
@@ -423,17 +406,22 @@ Si el nombre del directorio de origen ya termina en `Markdown`, el directorio de
 SOURCE_NAME Merged
 ```
 
-Se conserva la escritura original del nombre del directorio de origen. Los espacios literales se eliminan del nombre base del documento. El nombre del documento termina en `MarkdownContext.md` en el modo predeterminado o en `MarkdownContextTree.md` en el modo recursivo.
+El nombre del documento se construye a partir del nombre original del directorio de origen. Se conserva íntegramente su escritura, incluidos los espacios y cualquier aparición de la palabra `Markdown`.
 
-| Directorio de origen | Directorio de salida | Documento predeterminado |
-|---|---|---|
-| `Research Notes` | `Research Notes Markdown Merged` | `ResearchNotesMarkdownContext.md` |
-| `Research Markdown` | `Research Markdown Merged` | `ResearchMarkdownContext.md` |
-| `ProjectMarkdown` | `ProjectMarkdown Merged` | `ProjectMarkdownContext.md` |
-| `Markdown` | `Markdown Merged` | `MarkdownContext.md` |
-| `Research markdown` | `Research markdown Merged` | `ResearchMarkdownContext.md` |
+El nombre del documento no elimina espacios ni agrega automáticamente la palabra `Markdown`. Únicamente se añade el sufijo correspondiente al modo de ejecución:
 
-En modo recursivo, añade `Tree` antes de `.md` al nombre del documento correspondiente.
+- **Modo predeterminado:** ` Context.md`.
+- **Modo recursivo (`--tree`):** ` Context_Tree.md`.
+
+| Directorio de origen | Directorio de salida | Documento predeterminado | Documento recursivo |
+|---|---|---|---|
+| `Research Notes` | `Research Notes Markdown Merged` | `Research Notes Context.md` | `Research Notes Context_Tree.md` |
+| `Research Markdown` | `Research Markdown Merged` | `Research Markdown Context.md` | `Research Markdown Context_Tree.md` |
+| `ProjectMarkdown` | `ProjectMarkdown Merged` | `ProjectMarkdown Context.md` | `ProjectMarkdown Context_Tree.md` |
+| `Markdown` | `Markdown Merged` | `Markdown Context.md` | `Markdown Context_Tree.md` |
+| `Research markdown` | `Research markdown Merged` | `Research markdown Context.md` | `Research markdown Context_Tree.md` |
+
+El modo recursivo utiliza el sufijo ` Context_Tree.md`, con un guion bajo entre `Context` y `Tree`.
 
 ### Reglas de recopilación de archivos
 
@@ -466,7 +454,9 @@ Para ejecutar el script otra vez sobre el mismo directorio de origen, mueve o ar
 
 ## 5. Advertencias y recopilaciones parciales
 
-De forma predeterminada, Markdown Merger utiliza un manejo estricto de errores: un error de procesamiento recuperable detiene la ejecución. Con `--continue`, determinados errores de archivos y subdirectorios se registran como advertencias, se omiten los elementos afectados y el programa continúa.
+De forma predeterminada, Markdown Merger utiliza un manejo estricto de errores: si no puede añadir un archivo elegible al documento final por un error de procesamiento recuperable, detiene la ejecución. Este comportamiento evita generar un documento que parezca completo, pero al que le falte información porque uno o varios archivos no pudieron incorporarse.
+
+El modo `--continue` existe para los casos en los que no te importa que se omita la información de ciertos archivos que produzcan errores. Al utilizarlo, Markdown Merger registra como advertencias los errores recuperables, omite los archivos o subdirectorios afectados y continúa incorporando los demás elementos que pueda procesar correctamente. El resultado puede ser una recopilación parcial; por eso, revisa las advertencias y el estado de la recopilación al terminar.
 
 Cuando se genera correctamente un documento parcial, este incluye una sección `Collection Warnings` con registros JSON Lines. Cada registro contiene:
 
@@ -564,10 +554,10 @@ Comprueba que la ruta exista, sea un directorio, tenga permisos de lectura y bú
 
 ## 8. Actualizar el script
 
-Para instalar una versión más reciente, descarga directamente el script mediante el [enlace de descarga de MarkdownMerger.zsh](https://github.com/LionnyRdguez/MarkdownTreeTools/releases/latest/download/MarkdownMerger.zsh) y sustituye la copia que tienes en `~/scripts/`. Después, comprueba que conserve el permiso de ejecución:
+Para instalar una versión más reciente, descarga directamente el script mediante el [enlace de descarga de MarkdownMerger.zsh](https://github.com/LionnyRdguez/MarkdownTreeTools/releases/latest/download/MarkdownMerger.zsh) y sustituye la copia que tienes en `~/Scripts/`. Después, comprueba que conserve el permiso de ejecución:
 
 ```bash
-chmod +x "$HOME/scripts/MarkdownMerger.zsh"
+chmod +x "$HOME/Scripts/MarkdownMerger.zsh"
 ```
 
 ## Recursos adicionales

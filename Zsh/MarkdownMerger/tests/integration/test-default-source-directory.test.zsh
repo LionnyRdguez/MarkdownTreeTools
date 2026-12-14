@@ -17,7 +17,7 @@ trap 'rm -rf "$WORK_DIR"' EXIT
 
 CURRENT_SOURCE="$WORK_DIR/current working directory"
 CURRENT_OUTPUT="$CURRENT_SOURCE/current working directory Markdown Merged"
-CURRENT_DOCUMENT="$CURRENT_OUTPUT/currentworkingdirectoryMarkdownContext.md"
+CURRENT_DOCUMENT="$CURRENT_OUTPUT/current working directory Context.md"
 
 mkdir -p "$CURRENT_SOURCE/nested"
 
@@ -57,7 +57,7 @@ assert_not_contains 'CURRENT_DIRECTORY_NESTED_MARKER' "$CURRENT_CONTENT"
 
 TRAILING_SOURCE="$WORK_DIR/trailing slash source"
 TRAILING_OUTPUT="$TRAILING_SOURCE/trailing slash source Markdown Merged"
-TRAILING_DOCUMENT="$TRAILING_OUTPUT/trailingslashsourceMarkdownContext.md"
+TRAILING_DOCUMENT="$TRAILING_OUTPUT/trailing slash source Context.md"
 
 mkdir -p "$TRAILING_SOURCE"
 

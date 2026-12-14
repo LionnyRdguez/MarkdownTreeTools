@@ -42,7 +42,7 @@ chmod +x "$MOCK_BIN/mv"
 
 SOURCE_DIR="$WORK_DIR/fatal-write"
 OUTPUT_DIR="$SOURCE_DIR/fatal-write Markdown Merged"
-DOCUMENT="$OUTPUT_DIR/fatal-writeMarkdownContextTree.md"
+DOCUMENT="$OUTPUT_DIR/fatal-write Context_Tree.md"
 MV_MARKER="$WORK_DIR/mv-failure-called"
 LOG="$WORK_DIR/write-error.log"
 

@@ -45,7 +45,7 @@ chmod +x "$MOCK_BIN/cat"
 
 SOURCE_DIR="$WORK_DIR/document-write-failure"
 OUTPUT_DIR="$SOURCE_DIR/document-write-failure Markdown Merged"
-DOCUMENT="$OUTPUT_DIR/document-write-failureMarkdownContextTree.md"
+DOCUMENT="$OUTPUT_DIR/document-write-failure Context_Tree.md"
 
 SOURCE_FILE="$SOURCE_DIR/input.md"
 CAT_MARKER="$WORK_DIR/document-write-failure-called"
