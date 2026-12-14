@@ -8,15 +8,16 @@
 
 Markdown Merger combina archivos Markdown existentes en un único documento Markdown. No convierte archivos PDF, Word, PowerPoint, Excel ni otros documentos que no estén en formato Markdown.
 
-> **Entorno compatible:** Windows con Windows PowerShell 5.1 o PowerShell 7 o posterior. Este es un script nativo de Windows PowerShell; no está diseñado para ejecutarse en entornos PowerShell de Linux o macOS.
+> **Entorno compatible:** Windows con Windows PowerShell 5.1 o PowerShell 7 o posterior.
 
 ## Primeros pasos
 
 1. Comprueba que Windows PowerShell 5.1 o PowerShell 7 esté disponible.
 2. Descarga `MarkdownMerger.ps1` mediante el [enlace de descarga directa](https://github.com/LionnyRdguez/MarkdownTreeTools/releases/latest/download/MarkdownMerger.ps1).
 3. Guarda el script en una ubicación conveniente, como `C:\Users\TuUsuario\Scripts\`.
-4. Abre PowerShell y ejecuta el script sobre un directorio.
-5. Añade `--tree` antes del argumento del directorio cuando quieras buscar también en sus subdirectorios.
+4. Crea el comando `mark-mer` siguiendo las instrucciones de la [sección 2](#2-descargar-el-script), para poder ejecutar el script sin escribir su ruta completa.
+5. Abre una terminal en la carpeta que quieras procesar y ejecuta `mark-mer`.
+6. Añade `--tree` antes del argumento del directorio cuando quieras buscar también en sus subdirectorios.
 
 [**Descargar MarkdownMerger.ps1**](https://github.com/LionnyRdguez/MarkdownTreeTools/releases/latest/download/MarkdownMerger.ps1)
 
@@ -95,39 +96,9 @@ El comando debe devolver:
 True
 ```
 
-### Paso 4 — Mostrar la ayuda
+### Paso 4 — Crear el comando `mark-mer`
 
-El siguiente comando ejecuta el script utilizando Windows PowerShell 5.1:
-
-```powershell
-powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File "$HOME\Scripts\MarkdownMerger.ps1" --help
-```
-
-Para utilizar PowerShell 7 en su lugar:
-
-```powershell
-pwsh.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File "$HOME\Scripts\MarkdownMerger.ps1" --help
-```
-
-La información de uso debe aparecer en el terminal.
-
-#### Acerca del parámetro de directiva de ejecución
-
-Los ejemplos utilizan `-ExecutionPolicy Bypass` para el proceso de PowerShell que ejecuta el script. Esto no modifica permanentemente la directiva de ejecución de todo el equipo ni la del usuario.
-
-Si tu organización aplica restricciones de ejecución mediante Group Policy (Directiva de grupo), esas políticas podrían impedir que el script se ejecute. Sigue las instrucciones de tu administrador en lugar de intentar eludir las restricciones de la organización.
-
-La instalación debería tener ahora esta estructura:
-
-```text
-C:\Users\TuUsuario\
-└── Scripts\
-    └── MarkdownMerger.ps1
-```
-
-### Opcional — Crear un comando corto de PowerShell
-
-Puedes definir una función de PowerShell llamada `mark-mer` para no tener que escribir la ruta completa del script cada vez.
+Para no tener que escribir la ruta completa del script cada vez, crea una función de PowerShell llamada `mark-mer`.
 
 **Paso 1 — Abrir tu perfil de PowerShell**
 
@@ -149,11 +120,11 @@ Pega el siguiente código en el perfil y guarda el archivo:
 
 ```powershell
 function mark-mer {
-    powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File "$HOME\Scripts\MarkdownMerger.ps1" @args
+    & "$HOME\Scripts\MarkdownMerger.ps1" @args
 }
 ```
 
-La función reenvía los argumentos que proporcionas a `MarkdownMerger.ps1`.
+La función reenvía los argumentos que proporcionas a `MarkdownMerger.ps1` y permite utilizar `mark-mer` como comando.
 
 **Paso 3 — Recargar el perfil**
 
@@ -163,41 +134,39 @@ De vuelta en PowerShell, ejecuta:
 . $PROFILE
 ```
 
-Ahora puedes utilizar el comando abreviado:
-
-```powershell
-# Mostrar la ayuda
-mark-mer --help
-
-# Procesar un directorio
-mark-mer "$HOME\Documents"
-
-# Procesar un directorio de forma recursiva
-mark-mer --tree "$HOME\Documents"
-
-# Continuar después de errores recuperables
-mark-mer --continue "$HOME\Documents"
-```
+A partir de ese momento, podrás ejecutar el script utilizando `mark-mer` y sus opciones.
 
 La función estará disponible en las sesiones de PowerShell que carguen este perfil. No crea un comando global del sistema y no estará disponible automáticamente para procesos no interactivos.
 
 Si guardaste el script en una ubicación distinta de `"$HOME\Scripts\MarkdownMerger.ps1"`, actualiza la ruta en la función.
+
+#### Acerca de la directiva de ejecución
+
+El comando `mark-mer` ejecuta el script directamente y está sujeto a la directiva de ejecución activa en PowerShell. Esta configuración no se modifica al crear la función.
+
+Si tu organización aplica restricciones de ejecución mediante Group Policy (Directiva de grupo), esas políticas podrían impedir que el script se ejecute. Sigue las instrucciones de tu administrador.
+
+La instalación debería tener ahora esta estructura:
+
+```text
+C:\Users\TuUsuario\
+└── Scripts\
+    └── MarkdownMerger.ps1
+```
 
 ## 3. Ejecutar Markdown Merger
 
 La sintaxis del comando es:
 
 ```powershell
-MarkdownMerger.ps1 [OPTIONS] [DIRECTORY]
+mark-mer [OPTIONS] [DIRECTORY]
 ```
 
-Cuando invoques el script desde PowerShell utilizando su ruta completa, usa el operador de invocación (`&`):
+Si todavía no has creado el comando `mark-mer`, puedes invocar el script desde PowerShell mediante su ruta completa. En ese caso, utiliza el operador de invocación (`&`):
 
 ```powershell
 & "$HOME\Scripts\MarkdownMerger.ps1" --help
 ```
-
-Si la directiva de ejecución actual impide la invocación directa, utiliza el comando `powershell.exe` o `pwsh.exe` mostrado en la sección 2.
 
 - `DIRECTORY` es opcional. Si se omite, se utiliza la ubicación actual del sistema de archivos de PowerShell.
 - Se aceptan rutas absolutas y relativas.
@@ -216,10 +185,36 @@ Las opciones disponibles son:
 
 Las opciones desconocidas y las opciones repetidas se rechazan. Los nombres de las opciones distinguen entre mayúsculas y minúsculas. El script no admite el separador `--` para indicar el final de las opciones. Si el nombre de un directorio comienza con un guion, especifícalo mediante una ruta absoluta o una ruta relativa que comience con `.`\`.
 
+### Casos de uso habituales
+
+El uso más sencillo consiste en abrir la carpeta que contiene los archivos Markdown desde el Explorador de archivos, hacer clic derecho en un espacio vacío y seleccionar **Abrir en Terminal**. Una vez abierta la terminal en esa carpeta, ejecuta:
+
+```powershell
+mark-mer
+```
+
+Esto procesa los archivos Markdown que están directamente en la carpeta actual, sin recorrer sus subdirectorios. Para incluir también los subdirectorios, utiliza:
+
+```powershell
+mark-mer --tree
+```
+
+También puedes indicar una carpeta concreta sin tener que cambiar primero la ubicación actual de la terminal:
+
+```powershell
+mark-mer "$HOME\Documents"
+```
+
+Y puedes combinar la ruta con las opciones disponibles, por ejemplo, para realizar una búsqueda recursiva y continuar cuando haya errores recuperables:
+
+```powershell
+mark-mer --tree --continue "$HOME\Documents"
+```
+
 ### Mostrar la ayuda
 
 ```powershell
-powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File "$HOME\Scripts\MarkdownMerger.ps1" --help
+mark-mer --help
 ```
 
 ### Procesar una carpeta específica — modo predeterminado
@@ -227,7 +222,7 @@ powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File "$HOME\Scripts\M
 Por ejemplo, para procesar los archivos Markdown que se encuentran directamente dentro de Documents:
 
 ```powershell
-powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File "$HOME\Scripts\MarkdownMerger.ps1" "$HOME\Documents"
+mark-mer "$HOME\Documents"
 ```
 
 El modo predeterminado es **no recursivo**. Recopila únicamente los archivos regulares `.md` y `.markdown` que se encuentran directamente dentro del directorio de origen. No busca en los subdirectorios.
@@ -237,7 +232,7 @@ El modo predeterminado es **no recursivo**. Recopila únicamente los archivos re
 Coloca `--tree` antes del argumento del directorio:
 
 ```powershell
-powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File "$HOME\Scripts\MarkdownMerger.ps1" --tree "$HOME\Documents"
+mark-mer --tree "$HOME\Documents"
 ```
 
 El modo recursivo busca en el directorio de origen y en sus subdirectorios válidos. Se excluyen los directorios ocultos, los enlaces simbólicos, las junctions, otros puntos de reanálisis y los directorios de salida generados anteriormente.
@@ -247,19 +242,19 @@ El modo recursivo busca en el directorio de origen y en sus subdirectorios váli
 Utiliza `--continue` cuando quieras que el programa omita determinados archivos o subdirectorios ilegibles, no disponibles o problemáticos por otros motivos, y continúe procesando los elementos restantes:
 
 ```powershell
-powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File "$HOME\Scripts\MarkdownMerger.ps1" --continue "$HOME\Documents"
+mark-mer --continue "$HOME\Documents"
 ```
 
 Combina ambas opciones cuando necesites recopilar archivos recursivamente y recuperarte de errores:
 
 ```powershell
-powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File "$HOME\Scripts\MarkdownMerger.ps1" --tree --continue "$HOME\Documents"
+mark-mer --tree --continue "$HOME\Documents"
 ```
 
 Las opciones pueden aparecer en cualquier orden, siempre que ambas estén antes del directorio:
 
 ```powershell
-powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File "$HOME\Scripts\MarkdownMerger.ps1" --continue --tree "$HOME\Documents"
+mark-mer --continue --tree "$HOME\Documents"
 ```
 
 `--continue` no convierte en recuperables los errores de almacenamiento temporal, escritura del documento o publicación. Esos errores siguen siendo fatales. Los errores relacionados con el propio directorio de origen también detienen la ejecución.
@@ -275,13 +270,13 @@ Set-Location "$HOME\Documents"
 Ejecuta el script sin proporcionar un argumento de directorio:
 
 ```powershell
-powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File "$HOME\Scripts\MarkdownMerger.ps1"
+mark-mer
 ```
 
 Para recopilar recursivamente los archivos del directorio actual:
 
 ```powershell
-powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File "$HOME\Scripts\MarkdownMerger.ps1" --tree
+mark-mer --tree
 ```
 
 ## 4. Comprender los resultados
@@ -395,7 +390,9 @@ Para volver a ejecutar el script sobre el mismo directorio de origen, mueve o ar
 
 ## 5. Advertencias y recopilaciones parciales
 
-De forma predeterminada, Markdown Merger utiliza un manejo estricto de errores: un error de procesamiento recuperable detiene la ejecución. Con `--continue`, determinados errores de archivos y subdirectorios se registran como advertencias, se omiten los elementos afectados y el programa continúa.
+De forma predeterminada, Markdown Merger utiliza un manejo estricto de errores. Si no consigue leer o procesar alguno de los archivos que debe incorporar al documento final, se produce un error y la ejecución se detiene. Este comportamiento es intencional: evita generar un documento que parezca completo, pero al que le falte información porque uno o varios archivos no pudieron añadirse correctamente.
+
+El modo `--continue` existe para los casos en los que no te importa que se pierda la información de determinados archivos o subdirectorios que produzcan errores. Al activarlo, el script registra el problema como una advertencia, omite el elemento afectado y continúa trabajando con los demás archivos que sí puede procesar. De esta forma, obtendrás un documento parcial con la información disponible, en lugar de detener toda la ejecución por un archivo problemático. Utilízalo únicamente cuando aceptes que el documento final pueda quedar incompleto.
 
 Cuando se genera correctamente un documento parcial, este incluye una sección `Collection Warnings` que contiene registros en formato JSON Lines. Cada registro tiene:
 
@@ -442,15 +439,7 @@ Un código de salida distinto de cero no siempre significa que no se haya produc
 <details>
 <summary><strong>PowerShell indica que la ejecución de scripts está deshabilitada</strong></summary>
 
-Las directivas de ejecución de PowerShell controlan si se pueden ejecutar scripts. Si las políticas de tu organización lo permiten, utiliza la invocación siguiente, cuyo alcance se limita al proceso:
-
-```powershell
-powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File "$HOME\Scripts\MarkdownMerger.ps1" --help
-```
-
-Esto no modifica permanentemente la directiva de ejecución. Si se aplica una restricción mediante Group Policy (Directiva de grupo), sigue las instrucciones de tu administrador.
-
-Consulta la documentación de Microsoft sobre [directivas de ejecución (`about_Execution_Policies`)](https://learn.microsoft.com/es-es/powershell/module/microsoft.powershell.core/about/about_execution_policies).
+Las directivas de ejecución de PowerShell controlan si se pueden ejecutar scripts. Como `mark-mer` ejecuta el script directamente, también está sujeto a la directiva activa. Consulta la documentación de Microsoft sobre [directivas de ejecución (`about_Execution_Policies`)](https://learn.microsoft.com/es-es/powershell/module/microsoft.powershell.core/about/about_execution_policies). Si se aplica una restricción mediante Group Policy (Directiva de grupo), sigue las instrucciones de tu administrador.
 
 </details>
 
@@ -498,11 +487,15 @@ Si el nombre del directorio comienza con un guion, utiliza una ruta absoluta o a
 </details>
 
 <details>
-<summary><strong>No se reconoce `powershell.exe` o `pwsh.exe`</strong></summary>
+<summary><strong>PowerShell no reconoce el comando `mark-mer`</strong></summary>
 
-`powershell.exe` inicia Windows PowerShell, que está incluido en Windows. `pwsh.exe` inicia PowerShell 7 y está disponible después de instalar PowerShell 7.
+Comprueba que la función se haya añadido correctamente al perfil de PowerShell y que hayas guardado el archivo. Después de guardar los cambios, recarga el perfil con:
 
-Puedes abrir la aplicación correspondiente desde el menú Inicio de Windows.
+```powershell
+. $PROFILE
+```
+
+Ten en cuenta que Windows PowerShell 5.1 y PowerShell 7 pueden utilizar perfiles diferentes. Asegúrate de haber añadido la función al perfil de la versión que estás utilizando.
 
 </details>
 
@@ -517,7 +510,7 @@ C:\Users\TuUsuario\Scripts\MarkdownMerger.ps1
 Después, verifica el script actualizado:
 
 ```powershell
-powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File "$HOME\Scripts\MarkdownMerger.ps1" --help
+mark-mer --help
 ```
 
 El enlace directo siempre apunta al recurso llamado `MarkdownMerger.ps1` de la última versión publicada en GitHub Releases.

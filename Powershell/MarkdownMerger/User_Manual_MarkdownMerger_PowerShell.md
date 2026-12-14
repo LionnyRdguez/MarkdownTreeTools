@@ -2,25 +2,26 @@
 
 [![Shell: PowerShell](https://img.shields.io/badge/Shell-PowerShell-5391FE?style=flat-square)](https://learn.microsoft.com/en-us/powershell/)
 [![Platform: Windows](https://img.shields.io/badge/Platform-Windows-blue?style=flat-square)](https://www.microsoft.com/windows)
-[![Download](https://img.shields.io/badge/Download-Single%20file-blue?style=flat-square)](https://github.com/LionnyRdguez/MarkdownTreeTools/releases/latest/download/MarkdownMerger.ps1)
+[![Download](https://img.shields.io/badge/Download-Single%20File-blue?style=flat-square)](https://github.com/LionnyRdguez/MarkdownTreeTools/releases/latest/download/MarkdownMerger.ps1)
 
-**Download one PowerShell script, save it in your Scripts folder, and run it on a directory containing Markdown files.**
+**Download a single PowerShell script, save it in your `Scripts` folder, and run it on a directory containing Markdown files.**
 
-Markdown Merger combines existing Markdown files into one Markdown document. It does not convert PDF, Word, PowerPoint, Excel, or other non-Markdown documents.
+Markdown Merger combines existing Markdown files into a single Markdown document. It does not convert PDF, Word, PowerPoint, Excel, or other documents that are not in Markdown format.
 
-> **Supported environment:** Windows with Windows PowerShell 5.1 or PowerShell 7 or later. This is a native Windows PowerShell script; it is not intended to run in Linux or macOS PowerShell environments.
+> **Supported environment:** Windows with Windows PowerShell 5.1 or PowerShell 7 or later.
 
-## Get started
+## Getting Started
 
 1. Make sure Windows PowerShell 5.1 or PowerShell 7 is available.
 2. Download `MarkdownMerger.ps1` using the [direct download link](https://github.com/LionnyRdguez/MarkdownTreeTools/releases/latest/download/MarkdownMerger.ps1).
-3. Save the script in a convenient location, such as `C:\Users\YourUsername\Scripts\`.
-4. Open PowerShell and run the script on a directory.
-5. Add `--tree` before the directory argument when you want to search recursively.
+3. Save the script in a convenient location, such as `C:\Users\YourUser\Scripts\`.
+4. Create the `mark-mer` command by following the instructions in [Section 2](#2-downloading-the-script), so you can run the script without typing its full path.
+5. Open a terminal in the folder you want to process and run `mark-mer`.
+6. Add `--tree` before the directory argument when you also want to search its subdirectories.
 
 [**Download MarkdownMerger.ps1**](https://github.com/LionnyRdguez/MarkdownTreeTools/releases/latest/download/MarkdownMerger.ps1)
 
-This link is intended to download the PowerShell script directly from the latest GitHub release.
+This link is intended to download the PowerShell script directly from the latest release published on GitHub Releases.
 
 ## 1. Requirements
 
@@ -29,11 +30,11 @@ Markdown Merger requires:
 - Windows.
 - Windows PowerShell 5.1 or PowerShell 7 or later.
 
-Windows PowerShell 5.1 is included with supported Windows installations. PowerShell 7 is an optional, separately installable version.
+Windows PowerShell 5.1 is included with supported versions of Windows. PowerShell 7 is optional and can be installed separately.
 
 The script uses built-in .NET functionality and Windows APIs. It does not require Python, Git, external PowerShell modules, or third-party packages.
 
-### Check your PowerShell version
+### Check the PowerShell version
 
 Open Windows PowerShell or PowerShell and run:
 
@@ -41,15 +42,15 @@ Open Windows PowerShell or PowerShell and run:
 $PSVersionTable.PSVersion
 ```
 
-The script requires PowerShell 5.1 or later. The version table identifies the PowerShell version running in the current terminal.
+The script requires PowerShell 5.1 or later. The version table identifies the version of PowerShell running in the current terminal.
 
 ### Install PowerShell 7 (optional)
 
-You can use the Windows PowerShell 5.1 installation already available on Windows. If you prefer PowerShell 7, follow Microsoft's official [PowerShell installation instructions for Windows](https://learn.microsoft.com/en-us/powershell/scripting/install/installing-powershell-on-windows).
+You can use the Windows PowerShell 5.1 installation that is already available in Windows. If you prefer PowerShell 7, follow Microsoft's [official instructions for installing PowerShell on Windows](https://learn.microsoft.com/en-us/powershell/scripting/install/installing-powershell-on-windows).
 
-After installation, open PowerShell 7 from the Start menu or run `pwsh.exe`.
+After installing it, open PowerShell 7 from the Start menu or run `pwsh.exe`.
 
-## 2. Download the script
+## 2. Downloading the Script
 
 You only need one file:
 
@@ -64,21 +65,21 @@ $ScriptDirectory = Join-Path $HOME 'Scripts'
 New-Item -ItemType Directory -Path $ScriptDirectory -Force | Out-Null
 ```
 
-This creates the following folder in your Windows user profile:
+This creates the following folder inside your Windows user profile:
 
 ```text
-C:\Users\YourUsername\Scripts\
+C:\Users\YourUser\Scripts\
 ```
 
 ### Step 2 — Download the script
 
-Use the [direct download link](https://github.com/LionnyRdguez/MarkdownTreeTools/releases/latest/download/MarkdownMerger.ps1) and save the downloaded file as:
+Use the [direct download link](https://github.com/LionnyRdguez/MarkdownTreeTools/releases/latest/download/MarkdownMerger.ps1) and save the downloaded file with the following name:
 
 ```text
-C:\Users\YourUsername\Scripts\MarkdownMerger.ps1
+C:\Users\YourUser\Scripts\MarkdownMerger.ps1
 ```
 
-You can choose another location, but the examples in this manual assume that the script is stored in your `Scripts` folder.
+You can choose a different location, but the examples in this manual assume that the script is saved in your `Scripts` folder.
 
 ### Step 3 — Verify the download
 
@@ -95,39 +96,9 @@ The command should return:
 True
 ```
 
-### Step 4 — Display the help information
+### Step 4 — Create the `mark-mer` command
 
-The following command runs the script using Windows PowerShell 5.1:
-
-```powershell
-powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File "$HOME\Scripts\MarkdownMerger.ps1" --help
-```
-
-To use PowerShell 7 instead:
-
-```powershell
-pwsh.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File "$HOME\Scripts\MarkdownMerger.ps1" --help
-```
-
-The usage information should appear in the terminal.
-
-#### About the execution policy parameter
-
-The examples use `-ExecutionPolicy Bypass` for the PowerShell process that runs the script. This does not permanently change the machine-wide or user-wide execution policy.
-
-If your organization enforces execution restrictions through Group Policy, those policies may still prevent the script from running. Follow your administrator's instructions rather than attempting to override organizational restrictions.
-
-Your installation should now look like this:
-
-```text
-C:\Users\YourUsername\
-└── Scripts\
-    └── MarkdownMerger.ps1
-```
-
-### Optional — Create a short PowerShell command
-
-You can define a PowerShell function named `mark-mer` so that you do not have to type the full script path every time.
+To avoid typing the full script path every time, create a PowerShell function named `mark-mer`.
 
 **Step 1 — Open your PowerShell profile**
 
@@ -141,19 +112,19 @@ if (-not (Test-Path -LiteralPath $PROFILE)) {
 notepad $PROFILE
 ```
 
-If Notepad opens an empty file, that is normal. The profile is a PowerShell script that runs when the corresponding shell session starts.
+If Notepad opens an empty file, that is normal. The profile is a PowerShell script that runs whenever the corresponding console session starts.
 
 **Step 2 — Add this function**
 
-Paste the following code into the profile and save it:
+Paste the following code into the profile and save the file:
 
 ```powershell
 function mark-mer {
-    powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File "$HOME\Scripts\MarkdownMerger.ps1" @args
+    & "$HOME\Scripts\MarkdownMerger.ps1" @args
 }
 ```
 
-The function forwards the arguments you provide to `MarkdownMerger.ps1`.
+The function forwards the arguments you provide to `MarkdownMerger.ps1` and allows you to use `mark-mer` as a command.
 
 **Step 3 — Reload the profile**
 
@@ -163,134 +134,158 @@ Back in PowerShell, run:
 . $PROFILE
 ```
 
-You can now use the shorter command:
+From this point on, you can run the script using `mark-mer` and its options.
 
-```powershell
-# Display help
-mark-mer --help
+The function will be available in PowerShell sessions that load this profile. It does not create a system-wide command and will not automatically be available to non-interactive processes.
 
-# Process a directory
-mark-mer "$HOME\Documents"
+If you saved the script in a location other than `"$HOME\Scripts\MarkdownMerger.ps1"`, update the path in the function.
 
-# Recursively process a directory
-mark-mer --tree "$HOME\Documents"
+#### About the execution policy
 
-# Continue after recoverable errors
-mark-mer --continue "$HOME\Documents"
+The `mark-mer` command runs the script directly and is subject to the active PowerShell execution policy. Creating the function does not change this setting.
+
+If your organization enforces execution restrictions through Group Policy, those policies may prevent the script from running. Follow your administrator's instructions.
+
+Your installation should now have the following structure:
+
+```text
+C:\Users\YourUser\
+└── Scripts\
+    └── MarkdownMerger.ps1
 ```
 
-The function is available in PowerShell sessions that load this profile. It does not create a system-wide command and is not automatically available to non-interactive processes.
-
-If you saved the script somewhere other than `"$HOME\Scripts\MarkdownMerger.ps1"`, update the path in the function.
-
-## 3. Run Markdown Merger
+## 3. Running Markdown Merger
 
 The command syntax is:
 
 ```powershell
-MarkdownMerger.ps1 [OPTIONS] [DIRECTORY]
+mark-mer [OPTIONS] [DIRECTORY]
 ```
 
-When invoking the script by its full path from PowerShell, use the call operator (`&`):
+If you have not created the `mark-mer` command yet, you can invoke the script from PowerShell using its full path. In that case, use the call operator (`&`):
 
 ```powershell
 & "$HOME\Scripts\MarkdownMerger.ps1" --help
 ```
 
-If the current execution policy prevents direct invocation, use the `powershell.exe` or `pwsh.exe` command shown in Section 2.
-
-- `DIRECTORY` is optional. If omitted, the current PowerShell filesystem location is used.
-- Absolute and relative directory paths are accepted.
-- Only one directory argument is accepted.
+- `DIRECTORY` is optional. If omitted, the current PowerShell file-system location is used.
+- Both absolute and relative paths are accepted.
+- Only one directory argument is allowed.
 - Options must appear **before** the directory argument.
-- Paths containing spaces should be enclosed in quotation marks.
-- The source must be a real filesystem directory. A filesystem root, symbolic link, junction, or other reparse-point directory cannot be used as the source.
+- Paths containing spaces must be enclosed in quotation marks.
+- The source must be an actual file-system directory. A file-system root, symbolic link, junction, or other directory that is a reparse point cannot be used as the source.
 
 The available options are:
 
 | Option | Description |
 |---|---|
-| `--tree` | Search recursively through valid subdirectories. |
-| `--continue` | Continue after recoverable processing errors and skip affected items. |
-| `-h`, `--help` | Display the usage information. The help option must be used on its own. |
+| `--tree` | Recursively searches valid subdirectories. |
+| `--continue` | Continues after recoverable processing errors and skips the affected items. |
+| `-h`, `--help` | Displays usage information. The help option must be used by itself. |
 
-Unknown options and repeated options are rejected. Option names are case-sensitive. The script does not support a `--` end-of-options separator. If a directory name begins with a dash, specify it using an absolute path or a relative path beginning with `.\`.
+Unknown and repeated options are rejected. Option names are case-sensitive. The script does not support the `--` separator to indicate the end of options. If a directory name begins with a hyphen, specify it using an absolute path or a relative path beginning with `.\`.
 
-### Display help
+### Typical Use Cases
+
+The simplest way to use the script is to open the folder containing your Markdown files in File Explorer, right-click an empty area, and select **Open in Terminal**. Once the terminal opens in that folder, run:
 
 ```powershell
-powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File "$HOME\Scripts\MarkdownMerger.ps1" --help
+mark-mer
+```
+
+This processes the Markdown files located directly in the current folder without searching its subdirectories. To include subdirectories as well, use:
+
+```powershell
+mark-mer --tree
+```
+
+You can also specify a particular folder without first changing the terminal's current location:
+
+```powershell
+mark-mer "$HOME\Documents"
+```
+
+You can combine a path with the available options as well. For example, to search recursively and continue when recoverable errors occur:
+
+```powershell
+mark-mer --tree --continue "$HOME\Documents"
+```
+
+### Display the help
+
+```powershell
+mark-mer --help
 ```
 
 ### Process a specific folder — default mode
 
-For example, process the Markdown files directly inside Documents:
+For example, to process the Markdown files located directly inside Documents:
 
 ```powershell
-powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File "$HOME\Scripts\MarkdownMerger.ps1" "$HOME\Documents"
+mark-mer "$HOME\Documents"
 ```
 
-The default mode is **non-recursive**. It collects only regular `.md` and `.markdown` files directly inside the source directory. It does not search the source directory's subfolders.
+The default mode is **non-recursive**. It collects only regular `.md` and `.markdown` files located directly inside the source directory. It does not search subdirectories.
 
-### Process a folder and its subfolders — recursive mode
+### Process a folder and its subdirectories — recursive mode
 
 Place `--tree` before the directory argument:
 
 ```powershell
-powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File "$HOME\Scripts\MarkdownMerger.ps1" --tree "$HOME\Documents"
+mark-mer --tree "$HOME\Documents"
 ```
 
 Recursive mode searches the source directory and its valid subdirectories. Hidden directories, symbolic links, junctions, other reparse points, and previously generated output directories are excluded.
 
 ### Continue after recoverable errors
 
-Use `--continue` when you want the program to skip certain unreadable, unavailable, or otherwise problematic files or subdirectories and continue processing the remaining items:
+Use `--continue` when you want the program to skip certain files or subdirectories that are unreadable, unavailable, or problematic for other reasons, and continue processing the remaining items:
 
 ```powershell
-powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File "$HOME\Scripts\MarkdownMerger.ps1" --continue "$HOME\Documents"
+mark-mer --continue "$HOME\Documents"
 ```
 
-Combine both options when you need recursive collection with error recovery:
+Combine both options when you need to collect files recursively and recover from errors:
 
 ```powershell
-powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File "$HOME\Scripts\MarkdownMerger.ps1" --tree --continue "$HOME\Documents"
+mark-mer --tree --continue "$HOME\Documents"
 ```
 
-The options can appear in either order, as long as both appear before the directory:
+The options can appear in any order, as long as both are placed before the directory:
 
 ```powershell
-powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File "$HOME\Scripts\MarkdownMerger.ps1" --continue --tree "$HOME\Documents"
+mark-mer --continue --tree "$HOME\Documents"
 ```
 
-`--continue` does not make temporary-storage, document-writing, or publication failures recoverable. Those failures remain fatal. Errors involving the source directory itself also stop the run.
+`--continue` does not make temporary storage, document writing, or publishing errors recoverable. Those errors remain fatal. Errors related to the source directory itself also stop execution.
 
 ### Process the current folder
 
-Move to the directory you want to process:
+Change to the directory you want to process:
 
 ```powershell
 Set-Location "$HOME\Documents"
 ```
 
-Run the script without a directory argument:
+Run the script without providing a directory argument:
 
 ```powershell
-powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File "$HOME\Scripts\MarkdownMerger.ps1"
+mark-mer
 ```
 
-For recursive collection of the current directory:
+To recursively collect files from the current directory:
 
 ```powershell
-powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File "$HOME\Scripts\MarkdownMerger.ps1" --tree
+mark-mer --tree
 ```
 
-## 4. Understand the output
+## 4. Understanding the Results
 
-Markdown Merger creates **one output directory inside the source directory**. It then writes **one combined Markdown document** into that output directory. It does not convert files individually and does not reproduce the source directory tree in the output.
+Markdown Merger creates **an output directory inside the source directory**. It then writes **a single combined Markdown document** inside that output directory. It does not convert files individually or reproduce the source directory tree in the output.
 
 ### Default mode — files in the source directory only
 
-Suppose the source directory is named `Documents`:
+Assume that the source directory is named `Documents`:
 
 ```text
 Documents/
@@ -318,27 +313,27 @@ Documents/
     └── Documents Context_Tree.md
 ```
 
-The nested file `Projects\plan.md` is included in the combined document. The output remains a single Markdown file; the original directory tree is not recreated.
+The nested file `Projects\plan.md` is included in the combined document. The result is still a single Markdown file; the original directory tree is not recreated.
 
 ### Output naming rules
 
-The output directory and document name are based on the source directory's name.
+The output directory name and the document name are based on the source directory name.
 
-If the source directory name does **not** end in `Markdown` (case-insensitively), the output directory is:
+If the source directory name does **not** end in `Markdown` (case-insensitive), the output directory will be:
 
 ```text
 SOURCE_NAME Markdown Merged
 ```
 
-If the source directory name already ends in `Markdown`, the output directory is:
+If the source directory name already ends in `Markdown`, the output directory will be:
 
 ```text
 SOURCE_NAME Merged
 ```
 
-The document filename is built from the original source directory name. Its spelling is preserved exactly, including spaces and any occurrence of the word `Markdown`.
+The document name is built from the original source directory name. Its spelling is preserved exactly, including spaces and any occurrence of the word `Markdown`.
 
-Only the suffix for the selected mode is appended:
+Only the suffix corresponding to the selected mode is added:
 
 - **Default mode:** ` Context.md`.
 - **Recursive mode (`--tree`):** ` Context_Tree.md`.
@@ -355,26 +350,26 @@ Recursive mode uses the ` Context_Tree.md` suffix, with an underscore between `C
 
 ### File collection rules
 
-| Source entry | What happens |
+| Source entry | Behavior |
 |---|---|
-| Regular `.md` file | Included without changing its source file. |
-| Regular `.markdown` file | Included without changing its source file. |
-| Uppercase or mixed-case `.MD` / `.Markdown` extension | Included; extension matching is case-insensitive. |
+| Regular `.md` file | Included without modifying the source file. |
+| Regular `.markdown` file | Included without modifying the source file. |
+| `.MD` / `.Markdown` extension in uppercase or mixed case | Included; extension comparison is case-insensitive. |
 | Other extensions, such as `.txt` or `.mdx` | Ignored. |
-| Hidden file or hidden directory | Excluded, including the contents of hidden directories. This includes dot-prefixed entries and entries with the Windows Hidden attribute. |
-| Symbolic link, junction, or other reparse point | Excluded. The source directory itself also cannot be a reparse point. |
-| Special filesystem entry | Not included; only regular files are collected. |
+| Hidden file or directory | Excluded, including the contents of hidden directories. This includes entries whose names begin with a dot and entries with the Windows Hidden attribute. |
+| Symbolic link, junction, or other reparse point | Excluded. The source directory itself cannot be a reparse point either. |
+| Special file-system entry | Not included; only regular files are collected. |
 | Existing output directory | Never reused or overwritten. |
 
-In recursive mode, directories whose names end in `Markdown Merged` (case-insensitively) are excluded from traversal. This prevents output from previous Markdown Merger runs from being collected again.
+In recursive mode, directories whose names end with `Markdown Merged` (case-insensitive) are excluded from traversal. This prevents results from previous Markdown Merger runs from being collected again.
 
-### File ordering and document structure
+### File order and document structure
 
-Files are sorted by their relative paths using UTF-8 byte ordering. This makes the order independent of the user's Windows regional settings.
+Files are sorted by their relative paths using UTF-8 byte order. This makes the order independent of the user's Windows locale settings.
 
-Each included file receives a sequential number padded with leading zeros to a minimum width of six digits, beginning with `000001`.
+Each included file is assigned a sequential number padded with leading zeros to a minimum of six digits, starting at `000001`.
 
-The combined document starts with a summary containing:
+The combined document begins with a summary containing:
 
 - The source directory name.
 - The collection mode.
@@ -383,7 +378,7 @@ The combined document starts with a summary containing:
 - The number of skipped files.
 - The number of skipped directories.
 
-Each source file is surrounded by `MARKDOWNMERGER - BEGIN FILE` and `MARKDOWNMERGER - END FILE` markers. A `SOURCE` metadata record identifies the relative path of each included file.
+Each source file is delimited by the `MARKDOWNMERGER - BEGIN FILE` and `MARKDOWNMERGER - END FILE` markers. A `SOURCE` metadata record identifies the relative path of each included file.
 
 The original Markdown content is copied into the combined document. Source files are never modified or deleted.
 
@@ -391,19 +386,21 @@ The original Markdown content is copied into the combined document. Source files
 
 Markdown Merger never reuses or overwrites an existing output path. If the expected output directory already exists, the program stops instead of replacing its contents.
 
-To run the script again against the same source directory, move or archive the previous output directory outside the source directory first, or use a different source directory.
+To run the script again on the same source directory, first move or archive the previous output directory outside the source directory, or use a different source directory.
 
-## 5. Warnings and partial collections
+## 5. Warnings and Partial Collections
 
-By default, Markdown Merger uses strict error handling: a recoverable processing error stops the run. With `--continue`, certain file and subdirectory errors are recorded as warnings, the affected items are skipped, and the program continues.
+By default, Markdown Merger uses strict error handling. If it cannot read or process any of the files that must be added to the final document, an error occurs and execution stops. This behavior is intentional: it prevents the creation of a document that appears complete but is missing information because one or more files could not be added successfully.
 
-When a partial document is successfully generated, it includes a `Collection Warnings` section containing JSON Lines records. Each record has:
+The `--continue` mode exists for cases where you do not mind losing the information contained in specific files or subdirectories that produce errors. When enabled, the script records the problem as a warning, skips the affected item, and continues working with the other files it can process. This way, you get a partial document containing the available information instead of stopping the entire execution because of one problematic file. Use it only when you accept that the final document may be incomplete.
+
+When a partial document is generated successfully, it includes a `Collection Warnings` section containing records in JSON Lines format. Each record has:
 
 - `path`: the relative path of the affected file or directory.
 - `type`: the warning category.
 - `message`: a description of the problem.
 
-A warning record has this general structure:
+A warning record has the following general structure:
 
 ```json
 {"path":"Projects/plan.md","type":"file-read-error","message":"The file could not be read."}
@@ -423,34 +420,26 @@ The final status depends on what could be collected:
 - **Complete collection:** all eligible files were processed; the document reports `Collection status: COMPLETE` and the program exits with code `0`.
 - **Partial collection with at least one included file:** a document is generated with `Collection status: PARTIAL`; the program exits with code `1`.
 - **Incomplete collection with no included files:** no document is generated; the terminal reports `Collection status: PARTIAL` and the program exits with code `1`.
-- **No eligible Markdown files and no traversal errors:** no output directory or document is created; the program exits with code `0`.
+- **No eligible Markdown files and no errors during traversal:** no output directory or document is created; the program exits with code `0`.
 
-Errors while writing temporary content or publishing the final document are not recoverable with `--continue`.
+Errors while writing temporary content or publishing the final document cannot be recovered using `--continue`.
 
-## 6. Exit codes
+## 6. Exit Codes
 
 | Code | Meaning |
 |---:|---|
-| `0` | Successful completion, including a search that finds no eligible Markdown files when traversal completes without errors. |
-| `1` | Partial collection, an unexpected runtime failure, or a cleanup problem. A partial document may already have been generated. |
-| `2` | Invalid arguments or source validation, or a fatal initialization, processing, temporary-storage, or output error. |
+| `0` | Successful execution, including a search that finds no eligible Markdown files when traversal completes without errors. |
+| `1` | Partial collection, unexpected execution failure, or cleanup issue. A partial document may already have been generated. |
+| `2` | Invalid arguments, source validation error, or fatal initialization, processing, temporary storage, or output error. |
 
-A non-zero exit code does not always mean that no document was produced. With `--continue`, a partial document may have been successfully generated even though some items were skipped. Check the final terminal summary and any generated warning section.
+A non-zero exit code does not always mean that no document was produced. With `--continue`, a partial document may have been generated successfully even though some items were skipped. Check the final terminal summary and any warning section that was generated.
 
 ## 7. Troubleshooting
 
 <details>
-<summary><strong>PowerShell says that script execution is disabled</strong></summary>
+<summary><strong>PowerShell says script execution is disabled</strong></summary>
 
-PowerShell execution policies control whether scripts can run. Use the process-scoped invocation shown below if permitted by your organization's policy:
-
-```powershell
-powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File "$HOME\Scripts\MarkdownMerger.ps1" --help
-```
-
-This does not permanently change your execution policy. If a Group Policy restriction applies, follow your administrator's instructions.
-
-See Microsoft's [about_Execution_Policies documentation](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_execution_policies).
+PowerShell execution policies control whether scripts can be run. Since `mark-mer` runs the script directly, it is also subject to the active policy. See Microsoft's documentation on [execution policies (`about_Execution_Policies`)](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_execution_policies). If a Group Policy restriction is in place, follow your administrator's instructions.
 
 </details>
 
@@ -470,65 +459,69 @@ If the command returns `False`, verify where you saved the download. Enclose pat
 <details>
 <summary><strong>The output directory already exists</strong></summary>
 
-This is intentional. Markdown Merger never reuses or overwrites an existing output directory. Move or archive the previous output directory outside the source directory before running the program again.
+This behavior is intentional. Markdown Merger never reuses or overwrites an existing output directory. Before running the program again, move or archive the previous output directory outside the source directory.
 
 </details>
 
 <details>
 <summary><strong>No Markdown files were found</strong></summary>
 
-Check that the source directory contains regular files with `.md` or `.markdown` extensions. The default mode only searches the source directory itself. Use `--tree` to include valid subdirectories. Hidden files, hidden directories, symbolic links, junctions, other reparse points, and unsupported extensions are excluded.
+Make sure the source directory contains regular files with the `.md` or `.markdown` extensions. The default mode searches only the source directory itself. Use `--tree` to include valid subdirectories. Hidden files and directories, symbolic links, junctions, other reparse points, and unsupported extensions are excluded.
 
 </details>
 
 <details>
 <summary><strong>The collection is partial or a file was skipped</strong></summary>
 
-Use `--continue` to skip certain recoverable errors and continue with other items. Review the terminal warnings and, if a document was generated, its `Collection Warnings` section. Temporary-storage, document-writing, and publication failures remain fatal.
+Use `--continue` to skip certain recoverable errors and continue with the remaining items. Review the warnings in the terminal and, if a document was generated, its `Collection Warnings` section. Temporary storage, document writing, and publishing errors remain fatal.
 
 </details>
 
 <details>
 <summary><strong>The source directory is rejected</strong></summary>
 
-Check that the path exists, belongs to the Windows FileSystem provider, and is a directory. The source cannot be a filesystem root, symbolic link, junction, or another reparse point.
+Make sure the path exists, belongs to the Windows PowerShell `FileSystem` provider, and is a directory. The source cannot be a file-system root, symbolic link, junction, or other reparse point.
 
-If the directory name begins with a dash, use an absolute path or prefix the relative path with `.\`.
+If the directory name begins with a hyphen, use an absolute path or prepend `.\` to the relative path.
 
 </details>
 
 <details>
-<summary><strong>`powershell.exe` or `pwsh.exe` is not recognized</strong></summary>
+<summary><strong>PowerShell does not recognize the `mark-mer` command</strong></summary>
 
-`powershell.exe` launches Windows PowerShell. It is included with Windows. `pwsh.exe` launches PowerShell 7 and is available after PowerShell 7 has been installed.
+Make sure the function was correctly added to your PowerShell profile and that you saved the file. After saving the changes, reload the profile with:
 
-You can open the corresponding application from the Windows Start menu.
+```powershell
+. $PROFILE
+```
+
+Keep in mind that Windows PowerShell 5.1 and PowerShell 7 may use different profiles. Make sure you added the function to the profile for the version you are using.
 
 </details>
 
-## 8. Update the script
+## 8. Updating the Script
 
-To install a newer release, download `MarkdownMerger.ps1` again using the [direct download link](https://github.com/LionnyRdguez/MarkdownTreeTools/releases/latest/download/MarkdownMerger.ps1) and replace the existing file in:
+To install a newer version, download `MarkdownMerger.ps1` again using the [direct download link](https://github.com/LionnyRdguez/MarkdownTreeTools/releases/latest/download/MarkdownMerger.ps1) and replace the existing file at:
 
 ```text
-C:\Users\YourUsername\Scripts\MarkdownMerger.ps1
+C:\Users\YourUser\Scripts\MarkdownMerger.ps1
 ```
 
 Then verify the updated script:
 
 ```powershell
-powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File "$HOME\Scripts\MarkdownMerger.ps1" --help
+mark-mer --help
 ```
 
-The direct link always targets the asset named `MarkdownMerger.ps1` in the repository's latest GitHub release.
+The direct link always points to the resource named `MarkdownMerger.ps1` from the latest release published on GitHub Releases.
 
-## Additional resources
+## Additional Resources
 
 - [MarkdownTreeTools repository](https://github.com/LionnyRdguez/MarkdownTreeTools)
 - [MarkdownTreeTools releases](https://github.com/LionnyRdguez/MarkdownTreeTools/releases)
 - [Download MarkdownMerger.ps1](https://github.com/LionnyRdguez/MarkdownTreeTools/releases/latest/download/MarkdownMerger.ps1)
 - [PowerShell — Official documentation](https://learn.microsoft.com/en-us/powershell/)
-- [Install PowerShell on Windows](https://learn.microsoft.com/en-us/powershell/scripting/install/installing-powershell-on-windows)
+- [Installing PowerShell on Windows](https://learn.microsoft.com/en-us/powershell/scripting/install/installing-powershell-on-windows)
 - [PowerShell execution policies](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_execution_policies)
 
-**For contributors:** the complete repository contains the source code, automated tests, and test reports. They are not required to use the standalone script.
+**For contributors:** the complete repository contains the source code, automated tests, and test reports. These are not required to use the standalone script.
